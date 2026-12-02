@@ -45,25 +45,25 @@
 ## Phase 3: Milestone 2, specifications and terminologies
 
 - [ ] `metadata_parser#req-24`, `req-25`, `req-31`, `req-32`.
-- [ ] `conformance_profile_parser.md`.
+- [ ] `modules_parser.md`, and `requirements_parser#req-67` to `req-69`.
 - [ ] `requirements_parser.md`: functionality fields, capabilities, requirement fields, statement (ARCH-ADR-5, ARCH-TDR-1).
 - [ ] `requirements_parser.md`: verification from `interaction` (`req-60` to `req-64`; ARCH-ADR-8).
 - [ ] `requirements_parser.md`: variation points, options and conditions (`req-41` to `req-58`, `req-65`; ARCH-ADR-6).
 - [ ] `tag_parser#req-26`, `req-27`: `openapi`.
 - [ ] `terminology_parser.md`, and `page_parser#req-14`.
-- [ ] `profiles#req-12` to `req-15`.
-- [ ] `requirements.json` and its schema (`renderer#req-21` to `req-23`, `req-44`, moved to the checker by D3).
+- [ ] `profiles#req-13` to `req-16`.
+- [ ] `requirements.json` and its schema (`renderer#req-21` to `req-23`, `req-49`, moved to the checker by D3).
 - [ ] `requirement_id_checker#req-7`, `req-9`, `req-12` to `req-15`, `req-20`, `req-27`, and the first-release case (`req-5`).
-- [ ] Renderer: conformance profiles, functionality files, requirements, variation points and conditions, views by key, requirement index, capabilities and profiles, terminology (`renderer#req-13`, `req-17`, `req-18`, `req-24`, `req-36` to `req-45`), and `openapi` operations (`renderer#req-35`).
+- [ ] Renderer: modules, functionality files, requirements, variation points and conditions, views by key, requirement index, capabilities and profiles, terminology (`renderer#req-13`, `req-17`, `req-18`, `req-24`, `req-39` to `req-43`, `req-46` to `req-50`), and `openapi` operations (`renderer#req-35`).
 - [ ] Fixture: a pinned snapshot of `bb-wallet` at commit `40ccc8c`, the first specification in the layout of ARCH-ADR-7 with the options of ARCH-ADR-6 (see `pilot-bb-file-management.md`, *Second fixture*).
-- [ ] Exit: the checker reports, on the pilot snapshot, the milestone 2 findings in `pilot-bb-file-management.md`; the pilot renders in the legacy layout with its capabilities and draft requirements; the `bb-wallet` fixture renders with its four conformance profiles, its variation points and its views by key.
+- [ ] Exit: the checker reports, on the pilot snapshot, the milestone 2 findings in `pilot-bb-file-management.md`; the pilot renders in the legacy layout with its capabilities and draft requirements; the `bb-wallet` fixture renders with its core and three extensions, its variation points and its views by key.
 
 ## Phase 4: Milestone 3, records and release
 
 - [ ] `records_client.md`.
 - [ ] `profiles#req-4` to `req-7`.
 - [ ] `authors_compiler#req-9` to `req-17`.
-- [ ] `requirement_id_checker.md`, checks against the published baseline, including conformance profiles, options and keys (`req-21` to `req-26`, `req-28`).
+- [ ] `requirement_id_checker.md`, checks against the published baseline, including extensions, options and keys (`req-22`, `req-24` to `req-26`, `req-28` to `req-30`).
 - [ ] `release.md`.
 - [ ] Reusable workflow, release job (`workflow#req-6`), deploy to GitHub Pages.
 - [ ] Compiler release tags (`workflow#req-8`).
