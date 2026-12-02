@@ -1,6 +1,6 @@
 # Requirements parser
 
-Reads the functionality files of a specification (spec profile). A functionality file describes one functionality. Its requirements are in the YAML front matter, and its body describes the functionality, its workflows and its data structures. A functionality file is a Markdown file in the `functionalities/` folder of a conformance profile (`conformance_profile_parser.md`), or, in the legacy layout, under `requirements/` (`repository_layout#req-16`).
+Reads the functionality files of a specification (spec profile). A functionality file describes one functionality. Its requirements are in the YAML front matter, and its body describes the functionality, its workflows and its data structures. A functionality file is a Markdown file in the `functionalities/` folder of a module, the core or an extension (`modules_parser.md`), or, in the legacy layout, under `requirements/` (`repository_layout#req-19`).
 
 The rules are set in the Specification Framework:
 
@@ -8,9 +8,9 @@ The rules are set in the Specification Framework:
 |---|---|
 | *Structure of Specifications*, *Functionality files* | The file format |
 | *Requirements* | What a requirement is, how its statement is written, its identifier, its classifiers, its interaction type, and options and conditions |
-| *Functionalities and Conformance Profiles* | Capabilities, and the conformance profiles functionalities belong to |
+| *Functionalities and Extensions* | Capabilities, and the core and extensions functionalities belong to |
 
-Some checks follow decisions that are proposed and not yet taken: ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options and conditional requirements), ARCH-ADR-7 (conformance profiles), ARCH-ADR-8 (verification inferred from `interaction`) and ARCH-TDR-1 (capabilities). Each such check names its decision.
+Some checks follow decisions that are proposed and not yet taken: ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options and conditional requirements), ARCH-ADR-8 (verification inferred from `interaction`) and ARCH-TDR-1 (capabilities). Others follow ARCH-ADR-7 (core and extensions), which the Architecture Working Group adopted. Each such check names its decision.
 
 ```yaml
 ---
@@ -18,7 +18,9 @@ title: <functionality name>
 description: |
    <description from the business point of view>
 realises: [] # ids of capabilities declared in metadata.yml
-applies_when: [] # optional: keys of options or ids of extension profiles; applies to every requirement in the file
+conformance: CORE # CORE, EXTENSION; must agree with the folder of the file
+extension: # id of the extension, the name of its folder; only when conformance is EXTENSION
+applies_when: [] # optional: keys of options or ids of extensions; applies to every requirement in the file
 requirements:
   - id: '1'
     status: ACCEPTED # DRAFT, WITHDRAWN, CANDIDATE, ACCEPTED, PUBLISHED, DEPRECATED
@@ -52,7 +54,7 @@ requirements:
         key: vc
         status: ACCEPTED
         level: OPTION
-        extension: verifiable-credentials # met by claiming this extension profile: no interaction or test
+        extension: verifiable-credentials # met by claiming this extension: no interaction or test
         statement: <one sentence>
 ---
 ```
@@ -62,30 +64,33 @@ requirements:
 - requirements_parser#req-1: fail if a functionality file has no front matter, no `title`, or no `requirements` list.
 - ~~requirements_parser#req-2~~: `DEPRECATED`. `capability` is renamed `description`, see req-22.
 - ~~requirements_parser#req-3~~: `DEPRECATED`. `cardinality` is replaced by `select` on a variation point (ARCH-ADR-6), see req-41.
-- requirements_parser#req-4: fail if two functionality files have the same `title`, in the same conformance profile or in different ones.
+- requirements_parser#req-4: fail if two functionality files have the same `title`, in the same module or in different ones.
 - requirements_parser#req-5: accept a `requirements` list with no entries only if the body is not empty, and warn.
 - requirements_parser#req-22: warn if `description` is missing or empty. If the file has `capability` and no `description`, read `capability` as `description`, and warn that the field is renamed (ARCH-TDR-1).
 - requirements_parser#req-41: warn if a functionality file has `cardinality`, and do not read it. The message says that a choice between requirements is a variation point with `select` (ARCH-ADR-6), and that `ONE_OF` becomes `min: 1, max: 1` and `ONE_OR_MORE` becomes `min: 1`.
 
 ### Capabilities
 
-A functionality names the capabilities it realises. Capabilities are declared in `metadata.yml` (`metadata_parser#req-24`). *Functionalities and Conformance Profiles*, *Capabilities and functionalities*, rules 1 and 2.
+A functionality names the capabilities it realises. Capabilities are declared in `metadata.yml` (`metadata_parser#req-24`). *Functionalities and Extensions*, *Capabilities and functionalities*, rules 1 and 2.
 
 - requirements_parser#req-23: fail if `realises` is missing, empty, or not a list of strings.
 - requirements_parser#req-24: fail for every id in `realises` that is not declared under `capabilities` in `metadata.yml`.
 - requirements_parser#req-25: fail for every capability declared in `metadata.yml` that no functionality realises.
 - requirements_parser#req-26: if `metadata.yml` declares no capabilities, skip req-23 to req-25 and warn once, so that specifications written before ARCH-TDR-1 stay valid.
 
-### Conformance profiles
+### Core and extensions
 
-A functionality belongs to the conformance profile whose `functionalities/` folder holds its file (ARCH-ADR-7). It carries no field that says so. The profiles are read by `conformance_profile_parser.md`, which also warns about the `conformance` and `extension` fields of the earlier model (`conformance_profile_parser#req-17`).
+A functionality is in the core or in one extension (ARCH-ADR-7). Its `conformance` and `extension` fields say which, and the folder its file sits in says it again: `modules/core/functionalities/` or `modules/extensions/<id>/functionalities/`. The modules are read by `modules_parser.md`, which also fails when the fields and the folder disagree (`modules_parser#req-14` and `req-15`).
 
 - ~~requirements_parser#req-27~~: `DEPRECATED`. `conformance` is no longer read (ARCH-ADR-7), see `conformance_profile_parser#req-17`.
 - ~~requirements_parser#req-28~~: `DEPRECATED`. As req-27.
 - ~~requirements_parser#req-29~~: `DEPRECATED`. `extension` on a functionality is no longer read (ARCH-ADR-7), see `conformance_profile_parser#req-17`.
 - ~~requirements_parser#req-30~~: `DEPRECATED`. The core is a profile folder with at least one functionality, see `conformance_profile_parser#req-4` and `req-8`.
 - ~~requirements_parser#req-31~~: `DEPRECATED`. An extension is a profile folder with at least one functionality, see `conformance_profile_parser#req-4`.
-- requirements_parser#req-32: warn for every extension profile none of whose requirements is `REQUIRED`. Claiming it guarantees nothing, and its requirements may be better written as `RECOMMENDED` requirements in the core.
+- requirements_parser#req-67: fail if `conformance` is set and is not `CORE` or `EXTENSION`. Compare without regard to case, and warn if the value is not in capitals. Treat a missing or empty `conformance` as `CORE`, so that specifications written before ARCH-ADR-7 stay valid.
+- requirements_parser#req-68: fail if `extension` is set and `conformance` is not `EXTENSION`, and if `conformance` is `EXTENSION` and `extension` is missing or empty.
+- requirements_parser#req-69: fail if `extension` is not the `id` of an extension, declared in `modules/extensions/<id>/introduction.md` (`modules_parser#req-19`). In the legacy layout, see `modules_parser#req-1`.
+- requirements_parser#req-32: warn for every extension none of whose requirements is `REQUIRED`. Claiming it guarantees nothing, and its requirements may be better written as `RECOMMENDED` requirements in the core.
 
 ## Requirement fields
 
@@ -138,8 +143,8 @@ A variation point is a requirement that a solution meets by meeting at least a n
 - requirements_parser#req-46: fail if a requirement that is not in the `options` list of a variation point has level `OPTION`, and if an option has a level other than `OPTION`.
 - requirements_parser#req-47: fail if an option has `select` or `options`. Choices that follow from an option are separate variation points with `applies_when` (rule 5).
 - requirements_parser#req-48: when an option has an `id`, fail unless its variation point has an `id` and the option's `id` is that `id`, a full stop and a decimal number without a leading zero, such as `30.2`. Fail if two options of one variation point have the same number.
-- requirements_parser#req-49: when an option has a `key`, fail if the key uses anything but lowercase letters, digits and hyphens, or if it is the key of another option or the id of a conformance profile of the specification.
-- requirements_parser#req-50: when an option has `extension`, fail if it is not the id of an extension profile (`conformance_profile_parser.md`), and fail if the option has `interaction`, `api_operation_id` or `test`: the extension's tests are its test. An option without `extension` is checked by req-35 and req-60 like any other requirement.
+- requirements_parser#req-49: when an option has a `key`, fail if the key uses anything but lowercase letters, digits and hyphens, or if it is the key of another option or the id of an extension of the specification.
+- requirements_parser#req-50: when an option has `extension`, fail if it is not the id of an extension (`modules_parser.md`), and fail if the option has `interaction`, `api_operation_id` or `test`: the extension's tests are its test. An option without `extension` is checked by req-35 and req-60 like any other requirement.
 - requirements_parser#req-51: fail for every variation point in a functionality of the core of which fewer than `min` options have no `extension`. The core must be met without any extension (rule 4).
 - requirements_parser#req-52: warn for every `PUBLISHED` `REQUIRED` variation point with fewer than `min` `PUBLISHED` options. Only published options count towards `min`, so no solution can conform. A variation point that is not yet published takes no part in conformance and is not checked.
 - requirements_parser#req-65: skip req-19 for options. An option does not bind on its own, so an obligation word in its statement cannot be compared with its level.
@@ -147,9 +152,9 @@ A variation point is a requirement that a solution meets by meeting at least a n
 
 ## Conditions
 
-A conditional requirement applies only when the solution meets a given option or claims a given extension profile. It is reported as not applicable otherwise (ARCH-ADR-6; ARCH-ADR-7, rule 6).
+A conditional requirement applies only when the solution meets a given option or claims a given extension. It is reported as not applicable otherwise (ARCH-ADR-6; ARCH-ADR-7, rule 6).
 
-- requirements_parser#req-53: fail if `applies_when` or `applies_when_all`, on a requirement or in the front matter of a functionality, is not a list of strings, and for every entry that is neither the `key` of an option nor the id of an extension profile of the specification. The core cannot be a condition: every solution meets it.
+- requirements_parser#req-53: fail if `applies_when` or `applies_when_all`, on a requirement or in the front matter of a functionality, is not a list of strings, and for every entry that is neither the `key` of an option nor the id of an extension of the specification. The core cannot be a condition: every solution meets it.
 - requirements_parser#req-54: apply the `applies_when` and `applies_when_all` of a functionality to every requirement in its file. A requirement with conditions of its own applies only when both its own conditions and the functionality's hold.
 - requirements_parser#req-55: fail if a requirement is conditional on itself: on the key of one of its own options, or, through the variation points the condition names and their own conditions, on a key that leads back to it.
 - requirements_parser#req-56: warn if `statement` begins with "When" or "If" and the requirement has no condition, of its own or from its functionality. The message says to move the condition into `applies_when` and write the statement without it (rule 7).
@@ -168,7 +173,8 @@ The machine-checkable parts of a well-formed requirement statement (*Requirement
 ## Output
 
 - ~~requirements_parser#req-21~~: `DEPRECATED`. Functionalities no longer carry `conformance` and `extension`, see req-66.
-- requirements_parser#req-66: pass to the later stages the list of every functionality, with its `title`, `description`, `realises`, the id of its conformance profile, and its `applies_when` and `applies_when_all`; and the list of every requirement of the specification, each with its `id` if it has one, every classifier after defaults, `interaction`, its verification method (req-61), `contract`, `applies_when` and `applies_when_all` as written and as they apply after req-54, `statement`, the title of its functionality, and the file and line it is written in. A variation point also carries `select` and its options in order. An option also carries the `id` of its variation point, its `key` and its `extension`.
+- ~~requirements_parser#req-66~~: `DEPRECATED`. Functionalities carry `conformance` and `extension` again, and belong to a module (ARCH-ADR-7, as adopted), see req-70.
+- requirements_parser#req-70: pass to the later stages the list of every functionality, with its `title`, `description`, `realises`, `conformance` and `extension` after defaults, its module, the core or the `id` of its extension (`modules_parser#req-18`), and its `applies_when` and `applies_when_all`; and the list of every requirement of the specification, each with its `id` if it has one, every classifier after defaults, `interaction`, its verification method (req-61), `contract`, `applies_when` and `applies_when_all` as written and as they apply after req-54, `statement`, the title of its functionality, and the file and line it is written in. A variation point also carries `select` and its options in order. An option also carries the `id` of its variation point, its `key` and its `extension`.
 
 ## Open
 
@@ -176,9 +182,9 @@ The machine-checkable parts of a well-formed requirement statement (*Requirement
 - [ ] How does a specification declare that it extends another, which req-11 needs? *Requirements*, *Mutability*, writes `govstack:spec:bb:wallet#req-1 extends govstack:spec:cfr:data#req-3`, but no field carries it.
 - [ ] *Requirements* asks whether `interaction` becomes required on every requirement. If it does, req-35 becomes an error. ARCH-ADR-8 makes the case stronger: without `interaction`, a requirement has no verification method.
 - [ ] The format of `contract` is open (*Requirements*, question 4). Once it is a publication identifier with a defined anchor syntax, the compiler can check it.
-- [ ] *Introductory Chapters*, *Interfaces*: every interface is realised by a requirement of the matching `interaction`, and every requirement that is not `INTERNAL` realises a listed interface. Under ARCH-ADR-7 the *Interfaces* table moves to the introduction of each conformance profile. Checking this needs the compiler to read that table, which is free Markdown today.
+- [ ] *Introductory Chapters*, *Interfaces*: every interface is realised by a requirement of the matching `interaction`, and every requirement that is not `INTERNAL` realises a listed interface. Checking this needs the compiler to read the *Interfaces* table of the Technical Overview, which is free Markdown today.
 - [ ] req-40 assumes the Building Block is named by `name` in `metadata.yml`, such as "Wallet". A specification whose statements use another form, such as "The Wallet Building Block", gets no warning; one that uses an abbreviation gets one.
-- [ ] ARCH-ADR-6 and ARCH-ADR-7 are proposed, and ARCH-ADR-6 still writes `conformance`, `extension` and `observability` in its examples and checks that an option's `extension` is "declared in `metadata.yml`". This file reads ARCH-ADR-6 in the layout of ARCH-ADR-7 and without `observability` (ARCH-ADR-8). The Architecture Working Group agrees the merge order on 2026-11-25.
+- [ ] ARCH-ADR-6 is proposed, and still writes `observability` in its examples and checks that an option's `extension` is "declared in `metadata.yml`". Under ARCH-ADR-7, as adopted, extensions are declared by their folders. This file reads ARCH-ADR-6 in the layout of ARCH-ADR-7 and without `observability` (ARCH-ADR-8).
 - [ ] ARCH-ADR-6, rule 2, sets the `observability` of a variation point from its options. Under ARCH-ADR-8 a variation point has no `interaction`, so req-61 gives it the method `options` instead. GovMarket needs to accept that value, or the two ADRs need to agree another one.
 - [ ] ARCH-ADR-6, question 3: whether an option added later to an accepted variation point takes its `n.m` number when it is added, or only when it is accepted. req-34 and req-48 apply the second reading, as for every requirement.
 - [ ] ARCH-ADR-6, question 4: whether an option may name the options of another variation point it works with. The Wallet writes `presented_by` on its credential type options. Until the question is settled, req-16 warns about it, and the compiler does not check that the names are options.

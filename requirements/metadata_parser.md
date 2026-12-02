@@ -35,7 +35,7 @@ Reads `metadata.yml`, which identifies the publication and lists its versions. I
 
 ## Capabilities
 
-A specification declares its capabilities in `metadata.yml`. The format is set in the Specification Framework, *Functionalities and Conformance Profiles*, section *Capabilities* (ARCH-TDR-1). The links from functionalities to them are checked in `requirements_parser.md`. Extensions are no longer declared here: each conformance profile is declared in the front matter of its `introduction.md` (ARCH-ADR-7, `conformance_profile_parser.md`).
+A specification declares its capabilities in `metadata.yml`. The format is set in the Specification Framework, *Functionalities and Extensions*, section *Capabilities* (ARCH-TDR-1). The links from functionalities to them are checked in `requirements_parser.md`. Extensions are no longer declared here: each extension is declared in the front matter of `modules/extensions/<id>/introduction.md` (ARCH-ADR-7, `modules_parser.md`).
 
 ```yaml
 capabilities:
@@ -45,19 +45,19 @@ capabilities:
 ```
 
 - ~~metadata_parser#req-23~~: `DEPRECATED`. `extensions` is no longer accepted (ARCH-ADR-7), see req-31.
-- metadata_parser#req-31: in the spec profile, accept the top-level key `capabilities`. It is optional. Outside the spec profile, warn if it is present. An `extensions` key is reported by `conformance_profile_parser#req-16`, not by req-3.
+- metadata_parser#req-31: in the spec profile, accept the top-level key `capabilities`. It is optional. Outside the spec profile, warn if it is present. An `extensions` key is reported by `modules_parser#req-16`, not by req-3.
 - metadata_parser#req-24: fail if `capabilities` is present and is not a list of maps, each with a non-empty `id`, `title` and `description`. Warn for any other key of a capability.
 - metadata_parser#req-25: fail if a capability `id` uses anything but lowercase letters, digits and hyphens, or if two capabilities have the same `id`.
-- ~~metadata_parser#req-26~~: `DEPRECATED`. Extensions are declared in the introduction of their conformance profile, see `conformance_profile_parser#req-6` and `req-7`.
-- ~~metadata_parser#req-27~~: `DEPRECATED`. The id of a profile is its folder name, see `conformance_profile_parser#req-3`.
-- ~~metadata_parser#req-28~~: `DEPRECATED`. Moved to `conformance_profile_parser#req-11`.
-- ~~metadata_parser#req-29~~: `DEPRECATED`. Moved to `conformance_profile_parser#req-12`.
-- ~~metadata_parser#req-30~~: `DEPRECATED`. Extensions are passed by `conformance_profile_parser#req-18`, see req-32.
+- ~~metadata_parser#req-26~~: `DEPRECATED`. Extensions are declared in the introduction of their folder, see `modules_parser#req-8`.
+- ~~metadata_parser#req-27~~: `DEPRECATED`. The id of an extension is its folder name, see `modules_parser#req-4`.
+- ~~metadata_parser#req-28~~: `DEPRECATED`. Moved to `modules_parser#req-12`.
+- ~~metadata_parser#req-29~~: `DEPRECATED`. Moved to `modules_parser#req-13`.
+- ~~metadata_parser#req-30~~: `DEPRECATED`. Extensions are passed by `modules_parser#req-18`, see req-32.
 - metadata_parser#req-32: pass the capabilities to the later stages.
 
 ## Open
 
 - [ ] *Compiling Publications* gives `1.0-draft` and `2.0.0-rc` as versions. `1.0-draft` is not valid semantic versioning, which the Specification Framework requires (*Use semantic versioning*). req-16 accepts both forms until this is settled.
 - [ ] `bb-template` writes `urn: govstack:spec:<type>:<name>` and `owner_group: govstack:team:editorial-committee`. A repository created from the template fails req-7 until it is filled in. Should the compiler report placeholders such as `<name>` with a clearer message?
-- [ ] Capability ids, conformance profile ids and option keys are never reused (*Functionalities and Conformance Profiles*; ARCH-ADR-6, *Keys*). The baseline holds only the last release, so an id removed in one release and reused two releases later cannot be detected. Is a record of retired ids needed?
+- [ ] Capability ids, extension ids and option keys are never reused (*Functionalities and Extensions*; ARCH-ADR-6, *Keys*). The baseline holds only the last release, so an id removed in one release and reused two releases later cannot be detected. Is a record of retired ids needed?
 - [ ] Should the compiler check that `url` resolves as *GovStack Namespaces* says it should, for example `https://specs.govstack.global/bb-<name>/` for `govstack:spec:bb:<name>`?

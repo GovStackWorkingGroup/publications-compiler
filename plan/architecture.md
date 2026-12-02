@@ -51,8 +51,8 @@ bundle/
 - The publication: `name`, the publication type, `abstract`, `urn`, `owner_group`, `repository`, and the version being compiled with its version URL, `release_date`, `short_description`, whether it is a pre-release, and the list of every version.
 - The authors with their roles.
 - The navigation: sections, subsections and pages in `toc.yml` order.
-- Each page with its bundle path, kind (`markdown`, `terminology`, `references`, `folder`, `conformance-profile`, `requirements`), title, source path and source URL at the tag; and the generated pages, the requirement index and one view per option key (`renderer#req-41`, `req-43`).
-- For structured pages, the parsed data: term entries, reference groups, the files of a folder, for the introduction of a conformance profile its declaration, and for a functionality file its functionality fields, its conformance profile, and its requirements with classifiers after defaults, verification method, options and conditions.
+- Each page with its bundle path, kind (`markdown`, `terminology`, `references`, `folder`, `module`, `requirements`), title, source path and source URL at the tag; and the generated pages, the requirement index and one view per option key (`renderer#req-41`, `req-43`).
+- For structured pages, the parsed data: term entries, reference groups, the files of a folder, for the introduction of a module its declaration, and for a functionality file its functionality fields, its module, and its requirements with classifiers after defaults, verification method, options and conditions.
 
 Markdown bodies stay Markdown. Any renderer can turn CommonMark into HTML, so the bundle does not tie the book to one engine. Mermaid blocks stay fenced `mermaid` blocks.
 
