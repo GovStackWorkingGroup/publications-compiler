@@ -11,8 +11,8 @@ set in *GovStack Namespaces*, *Person identifiers*. Person records are set in *G
 - authors_compiler#req-1: read `authors.yml` as YAML. Fail if it does not parse, has no `authors`
   key, or `authors` is not a list with at least one entry.
 - authors_compiler#req-2: fail if an entry has no `name`, no `roles` or no `urn`.
-- authors_compiler#req-3: fail if `roles` is not a non-empty list whose values are each one of
-  `Author`, `Editor`, `Contributor`.
+- ~~authors_compiler#req-3~~: `DEPRECATED`. Replaced by req-18, which adds `Reviewer`.
+- authors_compiler#req-18: fail if `roles` is not a non-empty list whose values are each one of `Author`, `Editor`, `Contributor`, `Reviewer`.
 - authors_compiler#req-4: fail if `urn` does not match `govstack:person:<id>`, where `<id>` uses
   only lowercase ASCII letters, digits and hyphens, and does not start or end with a hyphen.
 - authors_compiler#req-5: fail if two entries have the same `urn`.
@@ -54,5 +54,6 @@ On release only, and only if every check passed.
 
 - [ ] *Compiling Publications* says `authors.yml` credits "this version". `bb-template` says "the
   major version's authors". Which one?
+- [ ] req-18 accepts `Reviewer`, which the Specification Framework's `authors.yml` uses. *Compiling Publications*, section *authors.yml*, lists only `Author`, `Editor`, `Contributor`; the same change is proposed in `govstack-process`, branch `chore/terminology-format`. Close this item when it merges.
 - [ ] The Specification Framework's chapter files carry `authors:` in their front matter. Are
   those credited too, or only `authors.yml`?
