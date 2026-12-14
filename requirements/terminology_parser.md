@@ -1,8 +1,6 @@
 # Terminology parser
 
-Reads `terminology.yml`, the term entries of a publication. The file format is the one used in
-the GovStack Process, `introduction/terminology.yml`. What makes a term entry well formed is set in
-Crafting GovStack Terminologies, *Structure of a Term entry*. In the terminology profile every
+Reads `terminology.yml`, the term entries of a publication. The file format is set in Crafting GovStack Terminologies, *Structure of a Term entry*, *Machine-readable form*, and described for specifications in the Specification Framework, *Introductory Chapters*, *Terminology*. The GovStack Process, the Specification Framework and `bb-template` use it. What makes a term entry well formed is set in the rest of *Structure of a Term entry*. In the terminology profile every
 check below is an error unless it says warn. In other profiles every check is a warning.
 
 ```yaml
@@ -12,7 +10,8 @@ terms:
     definition: >-
       abstract framework for understanding significant relationships among the entities of some
       environment
-    origin: adopted # adopted, adapted, govstack
+    urn: # left empty until term identifiers are defined
+    origin: adopted # optional: adopted, adapted, govstack
     source: OASIS, Reference Model for Service Oriented Architecture 1.0, 1.1.
     notes:
       - <note to entry>
@@ -34,8 +33,10 @@ terms:
   modified.
 - terminology_parser#req-7: fail if a name in `related` is not the `term` of an entry in the same
   file.
-- terminology_parser#req-8: warn for every key other than `term`, `abbreviation`, `definition`,
-  `origin`, `source`, `notes` and `related`.
+- ~~terminology_parser#req-8~~: `DEPRECATED`. Replaced by req-16, which adds `urn`.
+- terminology_parser#req-15: when the file is a list of `entry` maps with `designation`, `description` and `designated_at`, the format used before the formats were reconciled, report it under req-1 and say that `designation`, `description` and `designated_at` become `term`, `definition` and `source` under a `terms` list, and that `urn` stays.
+- terminology_parser#req-16: warn for every key other than `term`, `abbreviation`, `definition`, `urn`, `origin`, `source`, `notes` and `related`.
+- terminology_parser#req-17: warn if an entry has no `urn` key. Accept an empty value, and do not check a value that is present until the form of term identifiers is defined.
 
 ## Written form
 
@@ -57,6 +58,8 @@ rule 5, and the definition rules of ISO 704.
   an entry number. Entry numbers follow the position of the entry in the file.
 
 ## Open
+
+- [ ] The form of term identifiers in `urn` (req-17): the namespace under `govstack:`, who assigns an identifier, and whether a term shared by several publications has one. Listed in the workspace `ROADMAP.md`, section 1. Until then `urn` is left empty and its value is not checked.
 
 - [ ] *Structure of a Term entry* makes the entry number mandatory and stable between versions
   (*Entry number*). The YAML format has no number field, so numbers change when entries are
