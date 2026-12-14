@@ -2,7 +2,7 @@
 
 This repository is a compiler tool that takes a GovStack repository as input and checks and compiles it.
 
-How and in what order the compiler is built (decisions, architecture, work plan and pilots) is tracked in the roadmap repository, under `govstack-roadmap/projects/publications-compiler/`, not here.
+How and in what order the compiler is built (decisions, architecture, milestones, work plan and pilots) is tracked in the roadmap repository, [GovStackWorkingGroup/govstack-roadmap](https://github.com/GovStackWorkingGroup/govstack-roadmap/tree/main/projects/publications-compiler), not here.
 
 The rules the compiler implements are set in other publications. This folder states what the compiler does to implement them. Each requirement cites its source.
 
@@ -20,7 +20,7 @@ The rules the compiler implements are set in other publications. This folder sta
 
 | File | Covers |
 |---|---|
-| `index.md` | Pipeline, inputs, diagnostics, milestones |
+| `README.md` (this file) | Requirement format, pipeline, inputs, diagnostics. Its requirements keep the prefix `index`, from when the file was `index.md` |
 | `repository_layout.md` | Folders and files at the root of a publication |
 | `metadata_parser.md` | `metadata.yml` and the version being compiled |
 | `authors_compiler.md` | `authors.yml` and the person records written to GovStack Records |
@@ -71,32 +71,12 @@ repository ─► layout ─► metadata ─► authors ─► toc ─► pages 
 
 ## Milestones
 
-### First milestone: Publication rendering
-
-Check and render any publication on a pull request, without GovStack Records.
-
-- `repository_layout.md`, `metadata_parser.md`, `authors_compiler.md` (parsing only), `toc_parser.md`, `page_parser.md`, `tag_parser.md` (except `openapi`), `renderer.md` (book only).
-- `profiles.md`: profile selection, and the process, ra and guide profiles.
-- `workflow.md`: the pull request job.
-
-### Second milestone: Specifications and terminologies
-
-- `modules_parser.md`, `requirements_parser.md`, `terminology_parser.md`.
-- `tag_parser.md`: `openapi`.
-- `profiles.md`: spec and terminology profiles.
-- `renderer.md`: modules, the requirement index, views by key, `requirements.json`.
-- `requirement_id_checker.md`: checks 1 and 3 against the default branch, and the first-release case. These need no GovStack Records.
-
-### Third milestone: Records and release
-
-- `records_client.md`, `release.md`.
-- `requirement_id_checker.md`: checks against the published baseline.
-- `authors_compiler.md`: person records.
-- `profiles.md`: the common checks that read GovStack Records (proposal record, owner group, obsoletion).
-- `workflow.md`: the release job.
+The compiler is built in three milestones: publication rendering; specifications and terminologies; records and release. Which requirements each one implements is in the [work plan](https://github.com/GovStackWorkingGroup/govstack-roadmap/blob/main/projects/publications-compiler/work-plan.md), phases 2 to 4.
 
 ## Open
 
-- [ ] Implementation language. The compiler runs as a reusable GitHub Action, but should also run locally so that a Working Group can check before it pushes.
-- [ ] Where the rendered book is deployed, and by what. *Compiling Publications* says the book is served at its version URL but not which host serves it.
-- [ ] The rendering engine (static site generator), see `renderer.md`.
+Settled or tracked in the roadmap:
+
+- Implementation language: Python, compiler decision [D1](https://github.com/GovStackWorkingGroup/govstack-roadmap/blob/main/projects/publications-compiler/decisions.md#d1-the-checker-is-written-in-python).
+- The rendering engine: Astro Starlight, [D2](https://github.com/GovStackWorkingGroup/govstack-roadmap/blob/main/projects/publications-compiler/decisions.md#d2-the-book-is-rendered-with-astro-starlight-and-served-on-github-pages).
+- Where the rendered book is deployed: GitHub Pages first (D2). How earlier versions stay online, and which repository and domain serve the books, are open as D7 and D8 in the [decisions](https://github.com/GovStackWorkingGroup/govstack-roadmap/blob/main/projects/publications-compiler/decisions.md#open).

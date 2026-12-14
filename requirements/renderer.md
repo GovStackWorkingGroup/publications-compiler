@@ -108,8 +108,8 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
 
 ## Open
 
-- [ ] The static site generator. It must render CommonMark with tables, Mermaid, and custom pages for requirements and terms. It must not need GitBook syntax.
-- [ ] Where the book is deployed, by what, and with which credentials (see `index.md`, *Open*).
+- [x] The static site generator. It must render CommonMark with tables, Mermaid, and custom pages for requirements and terms. It must not need GitBook syntax. Settled: Astro Starlight, compiler decision D2 in the roadmap.
+- [ ] Where the book is deployed, by what, and with which credentials. GitHub Pages first (D2); earlier versions and the serving repository and domain are open as D7 and D8 in the roadmap (see `README.md`, *Open*).
 - [ ] Does the renderer also produce a PDF of the book?
 - [ ] ARCH-ADR-6 does not say where the views by key (req-41) sit in the navigation. req-41 lists them on the requirement index page only.
 - [ ] Whether GovMarket and the compliance tooling accept the verification methods `options` and `extension` of a variation point and of an option met by an extension (`requirements_parser#req-61`), or only `observable`, `auditable` and `unclassified`.
