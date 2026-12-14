@@ -2,7 +2,7 @@
 
 This repository is a compiler tool that takes a GovStack repository as input and checks and compiles it.
 
-How and in what order the compiler is built (decisions, architecture, work plan and pilots) is tracked in the roadmap repository, under `spec-framework-roadmap/projects/publications-compiler/`, not here.
+How and in what order the compiler is built (decisions, architecture, work plan and pilots) is tracked in the roadmap repository, under `govstack-roadmap/projects/publications-compiler/`, not here.
 
 The rules the compiler implements are set in other publications. This folder states what the compiler does to implement them. Each requirement cites its source.
 
