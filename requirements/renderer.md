@@ -17,7 +17,7 @@ Renders the book: a static website of one version of a publication. The outputs 
 - ~~renderer#req-36~~: `DEPRECATED`. Conformance profiles are replaced by modules (ARCH-ADR-7, as adopted), see req-46.
 - renderer#req-46: title the subsection of a module with the `title` of its introduction, not with the path of its folder, and mark the core. Title the core "Core" when its introduction has no `title` or there is none. Show the `status` of every extension that is not `PUBLISHED` next to its title, and mark it as not normative and not claimable. In the legacy layout (`repository_layout#req-19`), render the `requirements` section without a subsection.
 - renderer#req-8: render a version list from `versions` in `metadata.yml`, with a link to each released version at its version URL.
-- renderer#req-9: render every page listed in `toc.yml` and no other page of the repository. The pages the compiler generates, the requirement index (req-43) and the views by key (req-41), are added to these.
+- renderer#req-9: render every page listed in `toc.yml` and no other page of the repository. The pages the compiler generates, such as the requirement index (req-43), are added to these.
 - renderer#req-10: copy `assets/` and every file a page links to into the book.
 - renderer#req-26: copy `assets/` to `<output>/<path>/assets/`, with `<path>` as in req-3, and to the path of `url` when req-4 applies, and rewrite every `/assets/<path>` reference (`page_parser#req-16`) to that version's copy. Each version of the book holds its own assets, so an asset changed in a later version does not change an earlier book.
 - renderer#req-11: render `mermaid` blocks as diagrams.
@@ -47,7 +47,7 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
 
 - ~~renderer#req-16~~: `DEPRECATED`. A functionality belongs to a conformance profile, not to the core or an extension by a field (ARCH-ADR-7), see req-37.
 - ~~renderer#req-37~~: `DEPRECATED`. As req-36, see req-47.
-- renderer#req-47: render each functionality file with its `title` and `description`, the titles of the capabilities it realises, whether it is core or the title of its extension, with a link to the module's introduction, and its conditions (req-40); then its requirements, then its body. In an extension that is not `PUBLISHED`, render every requirement as not normative, whatever its own status.
+- renderer#req-47: render each functionality file with its `title` and `description`, the titles of the capabilities it realises, whether it is core or the title of its extension, with a link to the module's introduction; then its requirements, then its body. In an extension that is not `PUBLISHED`, render every requirement as not normative, whatever its own status.
 - ~~renderer#req-38~~: `DEPRECATED`. As req-36, see req-48.
 - renderer#req-48: render the introduction of each module with its `title` and whether it is the core or an extension; for an extension, also its `id`, its `status`, its `description`, the extensions it `requires` with links to them, its `role` and its `reference_architecture`; then its body. Render a `WITHDRAWN` extension struck through, and a `DEPRECATED` one with a notice that it can no longer be claimed.
 - renderer#req-17: render each requirement with its `id`, its `statement`, every classifier after defaults, its `interaction` and `contract` if it has them, its `documentation`, and links to its API operation and test. Give it the anchor `req-<id>`, unique across the book. The anchor of option `30.2` is `req-30.2`.
@@ -55,12 +55,12 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
 - renderer#req-57: render with each requirement its verification method (`requirements_parser#req-75`): *observable* or *auditable*, or, for a variation point or an option met by claiming an extension, how it is verified instead. When a requirement has no `interaction`, leave the field out: do not render it as missing (ARCH-ADR-8).
 - ~~renderer#req-39~~: `DEPRECATED`. `select` has no `max` (ARCH-ADR-6), see req-56.
 - renderer#req-56: render a variation point with its options indented beneath it, in the order listed, and say how many the solution meets: "at least `min`". Show the `key` of each option that has one. For an option met by claiming an extension, link to the introduction of that extension instead of a test (ARCH-ADR-6).
-- renderer#req-40: render the conditions of a conditional requirement next to it: "Applies when" followed by the keys and extension ids of `applies_when`, joined by "or", and of `applies_when_all`, joined by "and". Link each key to its option and each extension id to the extension's introduction. Render the conditions of a functionality once, at its top, and not again on each requirement (ARCH-ADR-9, proposed).
-- renderer#req-41: render one page per option `key`: the option that defines it at the top, then every requirement whose conditions name the key, after `requirements_parser#req-54`, grouped by functionality in `toc.yml` order, each linked to where it is written. Say that the page is generated and informative: conformance is assessed per requirement (ARCH-ADR-9, proposed, *Views by key*). List the views on the requirement index page.
+- ~~renderer#req-40~~: `DEPRECATED`. Conditions are not adopted (ARCH-ADR-9).
+- ~~renderer#req-41~~: `DEPRECATED`. As req-40. The requirements that follow from an option are in its extension, whose introduction lists them by functionality (req-48).
 - renderer#req-18: render a deprecated requirement struck through, with its status shown.
-- ~~renderer#req-19~~: `DEPRECATED`. The index gains the conformance profile, the verification method and the conditions, see req-43.
-- renderer#req-43: render a requirement index page: one row per numbered requirement, options included, sorted by `id` with each option after its variation point, with its functionality, its module, the classifiers, `interaction`, the verification method, its conditions, and a link to the requirement.
-- ~~renderer#req-20~~: `DEPRECATED`. `extensions` and `conformance` are replaced by conformance profiles, and requirements gain options and conditions, see req-44.
+- ~~renderer#req-19~~: `DEPRECATED`. The index gains the conformance profile and the verification method, see req-43.
+- renderer#req-43: render a requirement index page: one row per numbered requirement, options included, sorted by `id` with each option after its variation point, with its functionality, its module, the classifiers, `interaction`, the verification method, and a link to the requirement.
+- ~~renderer#req-20~~: `DEPRECATED`. `extensions` and `conformance` are replaced by conformance profiles, and requirements gain options, see req-44.
 - ~~renderer#req-44~~: `DEPRECATED`. `profiles` is replaced by `modules`, and functionalities carry `conformance` and `extension` (ARCH-ADR-7, as adopted), see req-49.
 - renderer#req-49: write `requirements.json` at the root of the version's book, with this shape, sorted by `id` with each option after its variation point:
 
@@ -78,8 +78,7 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
     ],
     "functionalities": [
       { "title": "Credential Acquisition", "realises": ["credential-collection"], "conformance": "CORE",
-        "extension": null,
-        "applies_when": [], "applies_when_all": [] }
+        "extension": null }
     ],
     "requirements": [
       { "id": "30", "status": "PUBLISHED", "level": "REQUIRED", "mutability": "EXTENSIBLE",
@@ -92,13 +91,11 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
         "status": "PUBLISHED", "level": "OPTION", "verification": "extension",
         "functionality": "Credential Acquisition", "statement": "..." },
       { "id": "31", "status": "PUBLISHED", "level": "REQUIRED", "mutability": "EXTENSIBLE",
-        "interaction": "FILE", "observability": "OBSERVABLE", "verification": "observable", "applies_when": ["pass"],
+        "interaction": "FILE", "observability": "OBSERVABLE", "verification": "observable",
         "functionality": "Credential Acquisition", "statement": "..." }
     ]
   }
   ```
-
-  `applies_when` and `applies_when_all` on a requirement are the conditions that apply to it after `requirements_parser#req-54`.
 
 - renderer#req-21: include in `requirements.json` every field passed by `requirements_parser#req-70` and `modules_parser#req-18`, so that the next version's checks can read them. The fields in the example above are the minimum.
 - renderer#req-22: publish a JSON Schema for `requirements.json` in this repository, and validate the file against it before writing.
@@ -113,6 +110,6 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
 - [x] The static site generator. It must render CommonMark with tables, Mermaid, and custom pages for requirements and terms. It must not need GitBook syntax. Settled: Astro Starlight, compiler decision D2 in the roadmap.
 - [ ] Where the book is deployed, by what, and with which credentials. GitHub Pages first (D2); earlier versions and the serving repository and domain are open as D7 and D8 in the roadmap (see `README.md`, *Open*).
 - [ ] Does the renderer also produce a PDF of the book?
-- [ ] ARCH-ADR-9 (proposed) does not say where the views by key (req-41) sit in the navigation. req-41 lists them on the requirement index page only.
+- [x] Where the views by key sit in the navigation. Settled: there are none, because conditions are not adopted (ARCH-ADR-9).
 - [ ] Whether GovMarket and the compliance tooling accept the verification methods `options` and `extension` of a variation point and of an option met by an extension (`requirements_parser#req-75`), or only `observable` and `auditable`.
 - [ ] Whether to show secondary metadata, `interaction` included, in a drop-down below the main fields of a requirement. ARCH-ADR-8 leaves it for later.

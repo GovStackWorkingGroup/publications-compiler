@@ -10,7 +10,7 @@ The rules are set in the Specification Framework:
 | *Requirements* | What a requirement is, how its statement is written, its identifier, its classifiers, its interaction type, and options |
 | *Functionalities and Extensions* | Capabilities, and the core and extensions functionalities belong to |
 
-Some checks follow architecture decisions, and each such check names its decision. The Architecture Working Group has adopted ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options), ARCH-ADR-7 (core and extensions), ARCH-ADR-8 (`observability` mandatory, `interaction` optional) and ARCH-TDR-1 (capabilities). ARCH-ADR-9 (conditional requirements, which ARCH-ADR-6 no longer covers) is proposed and not yet taken.
+Some checks follow architecture decisions, and each such check names its decision. The Architecture Working Group has adopted ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options), ARCH-ADR-7 (core and extensions), ARCH-ADR-8 (`observability` mandatory, `interaction` optional) and ARCH-TDR-1 (capabilities). It has not adopted the conditional requirements proposed in ARCH-ADR-9: a requirement that follows from a choice is written in an extension.
 
 ```yaml
 ---
@@ -20,7 +20,6 @@ description: |
 realises: [] # ids of capabilities declared in metadata.yml
 conformance: CORE # CORE, EXTENSION; must agree with the folder of the file
 extension: # id of the extension, the name of its folder; only when conformance is EXTENSION
-applies_when: [] # optional (ARCH-ADR-9, proposed): keys of options or ids of extensions; applies to every requirement in the file
 requirements:
   - id: '1'
     status: ACCEPTED # DRAFT, WITHDRAWN, CANDIDATE, ACCEPTED, PUBLISHED, DEPRECATED
@@ -29,8 +28,6 @@ requirements:
     mutability: # IMMUTABLE, EXTENSIBLE, REPLACEABLE, INAPPLICABLE
     interaction: # optional: SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL
     contract: # where the contract is defined, when it is defined elsewhere
-    applies_when: [] # optional (ARCH-ADR-9, proposed): the requirement applies if the solution meets any of these
-    applies_when_all: [] # optional (ARCH-ADR-9, proposed): the requirement applies only if the solution meets all of these
     statement: <one sentence>
     documentation: <Markdown; for an AUDITABLE requirement, the evidence a vendor produces>
     api_operation_id:
@@ -152,19 +149,22 @@ A variation point is a requirement that a solution meets by meeting at least a n
 - requirements_parser#req-48: when an option has an `id`, fail unless its variation point has an `id` and the option's `id` is that `id`, a full stop and a decimal number without a leading zero, such as `30.2`. Fail if two options of one variation point have the same number.
 - requirements_parser#req-49: when an option has a `key`, fail if the key uses anything but lowercase letters, digits and hyphens, or if it is the key of another option or the id of an extension of the specification.
 - requirements_parser#req-50: when an option has `extension`, fail if it is not the id of an extension (`modules_parser.md`), and fail if the option has `interaction`, `api_operation_id` or `test`: the extension's tests are its test. An option without `extension` is checked by req-60 and req-76 like any other requirement.
-- requirements_parser#req-51: fail for every variation point in a functionality of the core of which fewer than `min` options have no `extension`. The core must be met without any extension (rule 5). ARCH-ADR-9 decides this rule, and prevails where it differs.
+- ~~requirements_parser#req-51~~: `DEPRECATED`. A core may need at least one extension (ARCH-ADR-6, rule 5), see req-77.
+- requirements_parser#req-77: warn for every variation point in a functionality of the core whose `min` equals its number of options and that has an option with `extension`. Every software solution would have to claim that extension, and the core never depends on one particular extension (ARCH-ADR-7, rule 5). Do not report a core variation point whose options all have an `extension` when `min` is lower: the core then needs at least `min` of them, which is allowed (ARCH-ADR-6, rule 5).
 - requirements_parser#req-52: warn for every `PUBLISHED` `REQUIRED` variation point with fewer than `min` `PUBLISHED` options. Only published options count towards `min`, so no solution can conform. A variation point that is not yet published takes no part in conformance and is not checked.
 - requirements_parser#req-65: skip req-19 for options. An option does not bind on its own, so an obligation word in its statement cannot be compared with its level.
 - requirements_parser#req-58: warn if a requirement or a functionality has `option_of`, and do not read it. The message says that an option is listed under `options` of its variation point.
 
 ## Conditions
 
-A conditional requirement applies only when the solution meets a given option or claims a given extension. It is reported as not applicable otherwise (ARCH-ADR-9, proposed; ARCH-ADR-7, rule 6). ARCH-ADR-6 no longer covers conditions, so the checks in this section may change when ARCH-ADR-9 is decided.
+A specification has no conditional requirements. A requirement that binds only software solutions that made a given choice is written in an extension, and the choice is an option met by claiming it (ARCH-ADR-7, rule 6; *Functionalities and Extensions*, *Requirements that look conditional*). ARCH-ADR-9 stays open, so this may change.
 
-- requirements_parser#req-53: fail if `applies_when` or `applies_when_all`, on a requirement or in the front matter of a functionality, is not a list of strings, and for every entry that is neither the `key` of an option nor the id of an extension of the specification. The core cannot be a condition: every solution meets it.
-- requirements_parser#req-54: apply the `applies_when` and `applies_when_all` of a functionality to every requirement in its file. A requirement with conditions of its own applies only when both its own conditions and the functionality's hold.
-- requirements_parser#req-55: fail if a requirement is conditional on itself: on the key of one of its own options, or, through the variation points the condition names and their own conditions, on a key that leads back to it.
-- requirements_parser#req-56: warn if `statement` begins with "When" or "If" and the requirement has no condition, of its own or from its functionality. The message says to move the condition into `applies_when` and write the statement without it (ARCH-ADR-9, rule 1).
+- ~~requirements_parser#req-53~~: `DEPRECATED`. Conditions are not adopted (ARCH-ADR-9), see req-78.
+- requirements_parser#req-78: warn if a requirement or a functionality has `applies_when` or `applies_when_all`, and do not read it. The message says that a requirement that follows from a choice is written in an extension, and that one that cannot be is brought to the Architecture Working Group (ARCH-ADR-9).
+- ~~requirements_parser#req-54~~: `DEPRECATED`. Conditions are not adopted (ARCH-ADR-9), see req-78.
+- ~~requirements_parser#req-55~~: `DEPRECATED`. Conditions are not adopted (ARCH-ADR-9), see req-78.
+- ~~requirements_parser#req-56~~: `DEPRECATED`. There is no field to move a condition into (ARCH-ADR-9), see req-79.
+- requirements_parser#req-79: warn if `statement` begins with "When" or "If". The message says that a requirement that binds only software solutions that made a given choice is written in an extension, without the condition (*Requirements*, *Common mistakes*), and that a condition on what happens at run time, such as an event, can stay.
 - ~~requirements_parser#req-57~~: `DEPRECATED`. An option's key is also used in conformance declarations, in GovMarket and in extending specifications (ARCH-ADR-6), which the compiler does not read, so it cannot tell that a key is unused.
 
 ## Statement
@@ -181,7 +181,7 @@ The machine-checkable parts of a well-formed requirement statement (*Requirement
 
 - ~~requirements_parser#req-21~~: `DEPRECATED`. Functionalities no longer carry `conformance` and `extension`, see req-66.
 - ~~requirements_parser#req-66~~: `DEPRECATED`. Functionalities carry `conformance` and `extension` again, and belong to a module (ARCH-ADR-7, as adopted), see req-70.
-- requirements_parser#req-70: pass to the later stages the list of every functionality, with its `title`, `description`, `realises`, `conformance` and `extension` after defaults, its module, the core or the `id` of its extension (`modules_parser#req-18`), and its `applies_when` and `applies_when_all`; and the list of every requirement of the specification, each with its `id` if it has one, every classifier after defaults, its `interaction` if it has one, its verification method (req-75), `contract`, `applies_when` and `applies_when_all` as written and as they apply after req-54, `statement`, the title of its functionality, and the file and line it is written in. A variation point also carries `select` and its options in order. An option also carries the `id` of its variation point, its `key` and its `extension`.
+- requirements_parser#req-70: pass to the later stages the list of every functionality, with its `title`, `description`, `realises`, `conformance` and `extension` after defaults, and its module, the core or the `id` of its extension (`modules_parser#req-18`); and the list of every requirement of the specification, each with its `id` if it has one, every classifier after defaults, its `interaction` if it has one, its verification method (req-75), `contract`, `statement`, the title of its functionality, and the file and line it is written in. A variation point also carries `select` and its options in order. An option also carries the `id` of its variation point, its `key` and its `extension`.
 
 ## Open
 
@@ -199,6 +199,6 @@ The machine-checkable parts of a well-formed requirement statement (*Requirement
 - [x] Whether `select` keeps `max`. Settled: it does not (ARCH-ADR-6), see req-72.
 - [ ] An extending specification may narrow a variation point by raising `min` or listing the options it accepts (ARCH-ADR-6, *Extending specifications*). No field carries the accepted options yet, so the compiler cannot check that at least `min` remain or that no option is added.
 - [ ] An option met by claiming an extension cannot be met before that extension is `PUBLISHED` (ARCH-ADR-6). req-52 counts the option by its own `status` only. Should it also leave out an option whose extension is not published?
-- [ ] Conditions wait for ARCH-ADR-9. As proposed, it says that the conditions of a functionality and of one of its requirements must both hold, as req-54 does.
+- [x] Whether the compiler reads conditions (`applies_when`). Settled: not for now (ARCH-ADR-9), see req-78.
 - [ ] Whether the statement of an option uses an obligation word. ARCH-ADR-6 writes options without one ("The Wallet adds a pass…"), and req-65 does not check it.
-- [ ] req-56 recognises a condition in prose by its first word only. "Where", "Once" and "Unless" are not caught.
+- [ ] req-79 recognises a condition in prose by its first word only. "Where", "Once" and "Unless" are not caught.
