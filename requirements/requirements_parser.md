@@ -10,7 +10,7 @@ The rules are set in the Specification Framework:
 | *Requirements* | What a requirement is, how its statement is written, its identifier, its classifiers, its interaction type, and options |
 | *Functionalities and Extensions* | Capabilities, and the core and extensions functionalities belong to |
 
-Some checks follow architecture decisions, and each such check names its decision. The Architecture Working Group has adopted ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options), ARCH-ADR-7 (core and extensions) and ARCH-TDR-1 (capabilities). ARCH-ADR-8 (verification inferred from `interaction`) and ARCH-ADR-9 (conditional requirements, which ARCH-ADR-6 no longer covers) are proposed and not yet taken.
+Some checks follow architecture decisions, and each such check names its decision. The Architecture Working Group has adopted ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options), ARCH-ADR-7 (core and extensions), ARCH-ADR-8 (`observability` mandatory, `interaction` optional) and ARCH-TDR-1 (capabilities). ARCH-ADR-9 (conditional requirements, which ARCH-ADR-6 no longer covers) is proposed and not yet taken.
 
 ```yaml
 ---
@@ -25,13 +25,14 @@ requirements:
   - id: '1'
     status: ACCEPTED # DRAFT, WITHDRAWN, CANDIDATE, ACCEPTED, PUBLISHED, DEPRECATED
     level: RECOMMENDED # RECOMMENDED, REQUIRED; OPTION on options only
+    observability: # OBSERVABLE, AUDITABLE
     mutability: # IMMUTABLE, EXTENSIBLE, REPLACEABLE, INAPPLICABLE
-    interaction: # SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL
+    interaction: # optional: SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL
     contract: # where the contract is defined, when it is defined elsewhere
     applies_when: [] # optional (ARCH-ADR-9, proposed): the requirement applies if the solution meets any of these
     applies_when_all: [] # optional (ARCH-ADR-9, proposed): the requirement applies only if the solution meets all of these
     statement: <one sentence>
-    documentation: <Markdown; for an INTERNAL requirement, the evidence a vendor produces>
+    documentation: <Markdown; for an AUDITABLE requirement, the evidence a vendor produces>
     api_operation_id:
     test:
   - id: '30' # a variation point: no interaction, api_operation_id or test
@@ -46,7 +47,8 @@ requirements:
         key: pass # optional: only when the option is named elsewhere, such as in a conformance declaration or an extending specification
         status: ACCEPTED
         level: OPTION
-        interaction: FILE
+        observability: OBSERVABLE
+        interaction: FILE # optional
         statement: <one sentence>
         test:
       - id: '30.2'
@@ -104,33 +106,37 @@ A functionality is in the core or in one extension (ARCH-ADR-7). Its `conformanc
   |---|---|---|
   | `status` | `DRAFT`, `WITHDRAWN`, `CANDIDATE`, `ACCEPTED`, `PUBLISHED`, `DEPRECATED` | `DRAFT` |
   | `level` | `REQUIRED`, `RECOMMENDED`, `OPTION` (ARCH-ADR-6, options only, see req-46) | `RECOMMENDED`; `OPTION` for an option |
-  | `observability` | `OBSERVABLE`, `AUDITABLE`; read only under req-63 (ARCH-ADR-8) | `AUDITABLE` |
+  | `observability` | `OBSERVABLE`, `AUDITABLE` | `OBSERVABLE` (ARCH-ADR-8) |
   | `mutability` | `IMMUTABLE`, `EXTENSIBLE`, `REPLACEABLE`, `INAPPLICABLE` | `REPLACEABLE` |
-  | `interaction` | `SERVICE_API`, `CONSUMED_API`, `PROTOCOL`, `EVENT`, `USER_INTERFACE`, `DEVICE`, `FILE`, `INTERNAL` | none, see req-35 |
+  | `interaction` | `SERVICE_API`, `CONSUMED_API`, `PROTOCOL`, `EVENT`, `USER_INTERFACE`, `DEVICE`, `FILE`, `INTERNAL` | none. Optional metadata, not a classifier: a missing value is not reported (ARCH-ADR-8) |
 
 - requirements_parser#req-9: apply the defaults in req-8 to a missing or empty classifier, and report each default applied as a warning, so that the Working Group sees the classifier it did not choose.
 - requirements_parser#req-10: compare classifier values without regard to case, and warn if a value is not in capitals.
 - requirements_parser#req-11: fail if `mutability` is `INAPPLICABLE` in a specification that does not extend another. *Requirements*, *Mutability*: it is "used only in an extending specification".
-- requirements_parser#req-35: warn if `interaction` is missing or empty. Apply no default: the interaction type says where a tester has to stand, and a guessed one would mislead. Skip this check for a variation point (req-45) and for an option met by claiming an extension (req-50).
-- requirements_parser#req-36: if a requirement has the field `type`, warn that it is replaced by `interaction`, and do not read it as `interaction`. The message suggests `SERVICE_API` for `WEBSERVICE`, `INTERNAL` for `FUNCTIONAL`, and one of the other boundary types for `INTERFACE`.
+- ~~requirements_parser#req-35~~: `DEPRECATED`. `interaction` is optional, and a missing value is not reported (ARCH-ADR-8).
+- ~~requirements_parser#req-36~~: `DEPRECATED`. `interaction` is optional and is not suggested from `type` (ARCH-ADR-8), see req-73.
+- requirements_parser#req-73: if a requirement has the field `type`, warn that it is no longer used, and do not read it as `interaction`. The message says that `interaction` is optional, and is filled in only when it is known.
 - ~~requirements_parser#req-12~~: `DEPRECATED`. `type` is replaced by `interaction`, see req-37.
 - requirements_parser#req-37: fail if `interaction` is `SERVICE_API` and `api_operation_id` is empty. *Requirements*, *Interaction types*, rule 2.
-- requirements_parser#req-38: warn if `api_operation_id` is set and `interaction` is not `SERVICE_API`.
+- ~~requirements_parser#req-38~~: `DEPRECATED`. `interaction` may be missing (ARCH-ADR-8), see req-74.
+- requirements_parser#req-74: warn if `api_operation_id` is set and `interaction` is set to a type other than `SERVICE_API`.
 - requirements_parser#req-39: warn if `interaction` is `CONSUMED_API`, `PROTOCOL`, `DEVICE` or `FILE` and `contract` is empty. The message says to name the contract, or to ignore the warning if this specification defines it. *Requirements*, *Interaction types*, rule 3.
 - requirements_parser#req-13: fail if `api_operation_id` is not the `operationId` of an operation in an OpenAPI file under `resources/`.
-- ~~requirements_parser#req-14~~: `DEPRECATED`. Whether a requirement needs a test follows from `interaction` (ARCH-ADR-8), see req-60; for a specification without `interaction`, req-63.
+- ~~requirements_parser#req-14~~: `DEPRECATED`. Moved to *Verification*, see req-60 and req-75.
 - requirements_parser#req-15: fail if `test` is not empty and is not a path to a file that exists under `resources/`.
 - requirements_parser#req-16: warn for every key of a requirement not listed in req-8 or in the template above.
 
 ## Verification
 
-How a requirement is verified follows from its `interaction` (ARCH-ADR-8). A requirement whose `interaction` crosses a boundary is observed at that boundary. An `INTERNAL` requirement cannot be seen at any boundary and is audited against the evidence its `documentation` lists. Building Block specifications no longer set `observability`. The cross-functional requirements (`govstack:spec:cfr`) carry no `interaction` and keep it.
+How a requirement is verified follows from its `observability`, which every requirement has (ARCH-ADR-8). An `OBSERVABLE` requirement is tested from outside the running system. An `AUDITABLE` one is audited against the evidence its `documentation` lists. The method is never derived from `interaction`, and the compiler does not compare the two fields. The same rules apply to the cross-functional requirements (`govstack:spec:cfr`).
 
-- requirements_parser#req-61: derive the verification method of every requirement: `observable` if `interaction` is any type other than `INTERNAL`, `auditable` if it is `INTERNAL`, and `unclassified` if it is missing. A variation point is verified by `options`, by counting the options that pass (ARCH-ADR-6, rule 2). An option met by claiming an extension is verified by `extension`, through the extension's tests. Apply no default to an unclassified requirement: it is reported as unclassified, not as auditable.
+- ~~requirements_parser#req-61~~: `DEPRECATED`. The verification method follows from `observability` (ARCH-ADR-8), see req-75.
+- requirements_parser#req-75: take the verification method of every requirement from its `observability`, after req-9: `observable` for `OBSERVABLE` and `auditable` for `AUDITABLE`. A variation point is verified by `options`, by counting the options that pass (ARCH-ADR-6, rule 2). An option met by claiming an extension is verified by `extension`, through the extension's tests.
 - requirements_parser#req-60: warn if the verification method is `observable` and `test` is empty.
-- requirements_parser#req-64: warn if `interaction` is `INTERNAL` and `documentation` is empty. The message says that `documentation` lists the evidence a vendor produces for an audit.
-- requirements_parser#req-62: warn for every requirement that has `observability`, and do not read it. The message says that the verification method follows from `interaction`. When `observability` disagrees with the derived method (`OBSERVABLE` on an `INTERNAL` requirement, or `AUDITABLE` on any other type), name both, and say that the Working Group corrects the `interaction` if it is the `observability` that was right.
-- requirements_parser#req-63: if no requirement of the specification has `interaction`, as in the cross-functional requirements, read `observability` as req-8 and req-9 say, take the verification method from it, skip req-60 to req-62, and warn if `observability` is `OBSERVABLE` and `test` is empty.
+- ~~requirements_parser#req-64~~: `DEPRECATED`. Evidence is needed for an `AUDITABLE` requirement, not an `INTERNAL` one (ARCH-ADR-8), see req-76.
+- requirements_parser#req-76: warn if `observability` is `AUDITABLE` and `documentation` is empty. The message says that `documentation` lists the evidence a vendor produces for an audit.
+- ~~requirements_parser#req-62~~: `DEPRECATED`. `observability` is read on every requirement (ARCH-ADR-8), see req-75.
+- ~~requirements_parser#req-63~~: `DEPRECATED`. As req-62. The cross-functional requirements follow the same rules as every other specification.
 
 ## Variation points and options
 
@@ -145,7 +151,7 @@ A variation point is a requirement that a solution meets by meeting at least a n
 - requirements_parser#req-47: fail if an option has `select` or `options`. A choice that follows from an option is a separate variation point, placed where it applies, such as in the extension that meets the option (rules 3 and 6).
 - requirements_parser#req-48: when an option has an `id`, fail unless its variation point has an `id` and the option's `id` is that `id`, a full stop and a decimal number without a leading zero, such as `30.2`. Fail if two options of one variation point have the same number.
 - requirements_parser#req-49: when an option has a `key`, fail if the key uses anything but lowercase letters, digits and hyphens, or if it is the key of another option or the id of an extension of the specification.
-- requirements_parser#req-50: when an option has `extension`, fail if it is not the id of an extension (`modules_parser.md`), and fail if the option has `interaction`, `api_operation_id` or `test`: the extension's tests are its test. An option without `extension` is checked by req-35 and req-60 like any other requirement.
+- requirements_parser#req-50: when an option has `extension`, fail if it is not the id of an extension (`modules_parser.md`), and fail if the option has `interaction`, `api_operation_id` or `test`: the extension's tests are its test. An option without `extension` is checked by req-60 and req-76 like any other requirement.
 - requirements_parser#req-51: fail for every variation point in a functionality of the core of which fewer than `min` options have no `extension`. The core must be met without any extension (rule 5). ARCH-ADR-9 decides this rule, and prevails where it differs.
 - requirements_parser#req-52: warn for every `PUBLISHED` `REQUIRED` variation point with fewer than `min` `PUBLISHED` options. Only published options count towards `min`, so no solution can conform. A variation point that is not yet published takes no part in conformance and is not checked.
 - requirements_parser#req-65: skip req-19 for options. An option does not bind on its own, so an obligation word in its statement cannot be compared with its level.
@@ -175,18 +181,19 @@ The machine-checkable parts of a well-formed requirement statement (*Requirement
 
 - ~~requirements_parser#req-21~~: `DEPRECATED`. Functionalities no longer carry `conformance` and `extension`, see req-66.
 - ~~requirements_parser#req-66~~: `DEPRECATED`. Functionalities carry `conformance` and `extension` again, and belong to a module (ARCH-ADR-7, as adopted), see req-70.
-- requirements_parser#req-70: pass to the later stages the list of every functionality, with its `title`, `description`, `realises`, `conformance` and `extension` after defaults, its module, the core or the `id` of its extension (`modules_parser#req-18`), and its `applies_when` and `applies_when_all`; and the list of every requirement of the specification, each with its `id` if it has one, every classifier after defaults, `interaction`, its verification method (req-61), `contract`, `applies_when` and `applies_when_all` as written and as they apply after req-54, `statement`, the title of its functionality, and the file and line it is written in. A variation point also carries `select` and its options in order. An option also carries the `id` of its variation point, its `key` and its `extension`.
+- requirements_parser#req-70: pass to the later stages the list of every functionality, with its `title`, `description`, `realises`, `conformance` and `extension` after defaults, its module, the core or the `id` of its extension (`modules_parser#req-18`), and its `applies_when` and `applies_when_all`; and the list of every requirement of the specification, each with its `id` if it has one, every classifier after defaults, its `interaction` if it has one, its verification method (req-75), `contract`, `applies_when` and `applies_when_all` as written and as they apply after req-54, `statement`, the title of its functionality, and the file and line it is written in. A variation point also carries `select` and its options in order. An option also carries the `id` of its variation point, its `key` and its `extension`.
 
 ## Open
 
 - [ ] *Structure of Specifications* and `bb-template` list `mutability` as `IMMUTABLE`, `EXTENSIBLE`. *Requirements*, *Mutability*, adds `REPLACEABLE` and `INAPPLICABLE`. req-8 follows *Requirements*.
 - [ ] How does a specification declare that it extends another, which req-11 needs? *Requirements*, *Mutability*, writes `govstack:spec:bb:wallet#req-1 extends govstack:spec:cfr:data#req-3`, but no field carries it.
-- [ ] *Requirements* asks whether `interaction` becomes required on every requirement. If it does, req-35 becomes an error. ARCH-ADR-8 makes the case stronger: without `interaction`, a requirement has no verification method.
+- [x] Whether `interaction` becomes required on every requirement. Settled: no, it is optional (ARCH-ADR-8).
+- [ ] The values of `interaction` are not final (ARCH-ADR-8; *Requirements*, question 1). req-8 follows the list in *Requirements* and changes with it.
 - [ ] The format of `contract` is open (*Requirements*, question 4). Once it is a publication identifier with a defined anchor syntax, the compiler can check it.
-- [ ] *Introductory Chapters*, *Interfaces*: every interface is realised by a requirement of the matching `interaction`, and every requirement that is not `INTERNAL` realises a listed interface. Checking this needs the compiler to read the *Interfaces* table of the Technical Overview, which is free Markdown today.
+- [ ] *Introductory Chapters*, *Interfaces*: every interface is realised by a requirement, of the matching `interaction` if the requirement has one, and every requirement whose `interaction` is not `INTERNAL` realises a listed interface. Checking this needs the compiler to read the *Interfaces* table of the Technical Overview, which is free Markdown today.
 - [ ] req-40 assumes the Building Block is named by `name` in `metadata.yml`, such as "Wallet". A specification whose statements use another form, such as "The Wallet Building Block", gets no warning; one that uses an abbreviation gets one.
 - [x] ARCH-ADR-6 wrote `observability` in its examples and declared extensions in `metadata.yml`. Settled: as adopted, it does neither, and an option's `extension` is the `id` in the front matter of the extension's `introduction.md` (ARCH-ADR-7).
-- [x] How a variation point is verified. Settled: by counting the options that pass (ARCH-ADR-6, rule 2), which req-61 calls `options`. Whether GovMarket accepts that value is open in `renderer.md`.
+- [x] How a variation point is verified. Settled: by counting the options that pass (ARCH-ADR-6, rule 2), which req-75 calls `options`. Whether GovMarket accepts that value is open in `renderer.md`.
 - [x] Whether an option takes its `n.m` number when it is added or when it is accepted. Settled: when it is accepted, like any requirement (ARCH-ADR-6), as req-34 and req-48 check.
 - [x] Whether an option may name the options of another variation point it works with (`presented_by`). Settled: not for now. ARCH-ADR-6 leaves it for a later decision, and req-16 warns about the field.
 - [x] Whether `select` keeps `max`. Settled: it does not (ARCH-ADR-6), see req-72.

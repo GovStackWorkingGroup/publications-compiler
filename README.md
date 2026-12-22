@@ -13,7 +13,7 @@ The rules the compiler implements are set in other publications. This folder sta
 | GovStack Process, chapter *GovStack Records* | Records files, release and person records |
 | Specification Framework, *Structure of Specifications*, *Requirements* and *Functionalities and Extensions* | Modules (the core and extensions), functionality files, classifiers, interaction types and verification, options, capabilities (spec profile) |
 | Specification Framework, *Versioning and Change Documentation* | Release types of changes to requirements, options, functionalities and extensions (spec profile) |
-| Specification Framework, ARCH-ADR-5, ARCH-ADR-6, ARCH-ADR-7 and ARCH-TDR-1 (adopted), ARCH-ADR-8 and ARCH-ADR-9 (proposed) | Requirement status and numbering, options, the core and extensions, capabilities, verification inferred from `interaction`, conditional requirements. The checks that follow them name them |
+| Specification Framework, ARCH-ADR-5, ARCH-ADR-6, ARCH-ADR-7, ARCH-ADR-8 and ARCH-TDR-1 (adopted), ARCH-ADR-9 (proposed) | Requirement status and numbering, options, the core and extensions, verification by `observability` and the optional `interaction`, capabilities, conditional requirements. The checks that follow them name them |
 | Crafting GovStack Terminologies, *Structure of a Term entry* | Term entries (terminology profile) |
 
 ## Requirement files

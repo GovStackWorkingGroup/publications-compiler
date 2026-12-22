@@ -50,8 +50,9 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
 - renderer#req-47: render each functionality file with its `title` and `description`, the titles of the capabilities it realises, whether it is core or the title of its extension, with a link to the module's introduction, and its conditions (req-40); then its requirements, then its body. In an extension that is not `PUBLISHED`, render every requirement as not normative, whatever its own status.
 - ~~renderer#req-38~~: `DEPRECATED`. As req-36, see req-48.
 - renderer#req-48: render the introduction of each module with its `title` and whether it is the core or an extension; for an extension, also its `id`, its `status`, its `description`, the extensions it `requires` with links to them, its `role` and its `reference_architecture`; then its body. Render a `WITHDRAWN` extension struck through, and a `DEPRECATED` one with a notice that it can no longer be claimed.
-- renderer#req-17: render each requirement with its `id`, its `statement`, every classifier after defaults, its `interaction` and `contract`, its `documentation`, and links to its API operation and test. Give it the anchor `req-<id>`, unique across the book. The anchor of option `30.2` is `req-30.2`.
-- renderer#req-42: render with each requirement its verification method (`requirements_parser#req-61`), *observable* or *auditable*, and mark an *unclassified* one. Do not render `observability` in a specification that has `interaction` (ARCH-ADR-8).
+- renderer#req-17: render each requirement with its `id`, its `statement`, every classifier after defaults, its `interaction` and `contract` if it has them, its `documentation`, and links to its API operation and test. Give it the anchor `req-<id>`, unique across the book. The anchor of option `30.2` is `req-30.2`.
+- ~~renderer#req-42~~: `DEPRECATED`. The verification method follows from `observability` (ARCH-ADR-8), see req-57.
+- renderer#req-57: render with each requirement its verification method (`requirements_parser#req-75`): *observable* or *auditable*, or, for a variation point or an option met by claiming an extension, how it is verified instead. When a requirement has no `interaction`, leave the field out: do not render it as missing (ARCH-ADR-8).
 - ~~renderer#req-39~~: `DEPRECATED`. `select` has no `max` (ARCH-ADR-6), see req-56.
 - renderer#req-56: render a variation point with its options indented beneath it, in the order listed, and say how many the solution meets: "at least `min`". Show the `key` of each option that has one. For an option met by claiming an extension, link to the introduction of that extension instead of a test (ARCH-ADR-6).
 - renderer#req-40: render the conditions of a conditional requirement next to it: "Applies when" followed by the keys and extension ids of `applies_when`, joined by "or", and of `applies_when_all`, joined by "and". Link each key to its option and each extension id to the extension's introduction. Render the conditions of a functionality once, at its top, and not again on each requirement (ARCH-ADR-9, proposed).
@@ -85,13 +86,13 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
         "verification": "options", "select": { "min": 1 },
         "functionality": "Credential Acquisition", "statement": "..." },
       { "id": "30.1", "variation_point": "30", "key": "bearer", "status": "PUBLISHED", "level": "OPTION",
-        "interaction": "FILE", "verification": "observable",
+        "interaction": "FILE", "observability": "OBSERVABLE", "verification": "observable",
         "functionality": "Credential Acquisition", "statement": "..." },
       { "id": "30.3", "variation_point": "30", "key": "vc", "extension": "verifiable-credentials",
         "status": "PUBLISHED", "level": "OPTION", "verification": "extension",
         "functionality": "Credential Acquisition", "statement": "..." },
       { "id": "31", "status": "PUBLISHED", "level": "REQUIRED", "mutability": "EXTENSIBLE",
-        "interaction": "FILE", "verification": "observable", "applies_when": ["pass"],
+        "interaction": "FILE", "observability": "OBSERVABLE", "verification": "observable", "applies_when": ["pass"],
         "functionality": "Credential Acquisition", "statement": "..." }
     ]
   }
@@ -113,4 +114,5 @@ The tags are parsed by `tag_parser.md` and reach the renderer in canonical form 
 - [ ] Where the book is deployed, by what, and with which credentials. GitHub Pages first (D2); earlier versions and the serving repository and domain are open as D7 and D8 in the roadmap (see `README.md`, *Open*).
 - [ ] Does the renderer also produce a PDF of the book?
 - [ ] ARCH-ADR-9 (proposed) does not say where the views by key (req-41) sit in the navigation. req-41 lists them on the requirement index page only.
-- [ ] Whether GovMarket and the compliance tooling accept the verification methods `options` and `extension` of a variation point and of an option met by an extension (`requirements_parser#req-61`), or only `observable`, `auditable` and `unclassified`.
+- [ ] Whether GovMarket and the compliance tooling accept the verification methods `options` and `extension` of a variation point and of an option met by an extension (`requirements_parser#req-75`), or only `observable` and `auditable`.
+- [ ] Whether to show secondary metadata, `interaction` included, in a drop-down below the main fields of a requirement. ARCH-ADR-8 leaves it for later.
