@@ -85,7 +85,7 @@ Run after `requirements_parser.md`, which reads the `status` of every requiremen
 ## Open
 
 - [ ] The core has no id for now. If one is introduced, for example to cite "the core of Wallet 2.0" in a conformance declaration, req-9 accepts it and req-18 passes it on. req-4 keeps `core` from being an extension id in the meantime.
-- [ ] ARCH-ADR-6, question 5: whether `requires` may name option keys as well as extension ids. The Wallet's `proximity-presentation` needs the `mdoc` option of `verifiable-credentials`. req-13 accepts extension ids only.
-- [ ] ARCH-ADR-6, question 2: whether an extension's declaration names the option it meets. If it does, req-8 accepts the key and `requirements_parser#req-50` checks it from both sides.
+- [x] Whether `requires` may name option keys as well as extension ids. Settled: not for now. ARCH-ADR-6 leaves it for later, and until then the extension states the need as a requirement of its own. req-13 accepts extension ids only.
+- [x] Whether an extension's declaration names the option it meets. Settled: no. The option names the extension, in its `extension` field (ARCH-ADR-6, rule 4), and `requirements_parser#req-50` checks it.
 - [ ] The Specification Framework does not set the structure of the body of a module's `introduction.md`. `bb-template` gives each a *Functionalities* table that links the files of the module. Checking that table against the folder, as `conformance_profile_parser#req-14` did, needs the framework to require it.
 - [ ] The namespaces chapter of the GovStack Process defines how an extension is cited, for example the identifier of the specification plus the extension id. The compiler does not render a citation until it is defined.

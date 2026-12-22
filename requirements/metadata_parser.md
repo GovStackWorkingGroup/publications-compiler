@@ -59,5 +59,5 @@ capabilities:
 
 - [ ] *Compiling Publications* gives `1.0-draft` and `2.0.0-rc` as versions. `1.0-draft` is not valid semantic versioning, which the Specification Framework requires (*Use semantic versioning*). req-16 accepts both forms until this is settled.
 - [ ] `bb-template` writes `urn: govstack:spec:<type>:<name>` and `owner_group: govstack:team:editorial-committee`. A repository created from the template fails req-7 until it is filled in. Should the compiler report placeholders such as `<name>` with a clearer message?
-- [ ] Capability ids, extension ids and option keys are never reused (*Functionalities and Extensions*; ARCH-ADR-6, *Keys*). The baseline holds only the last release, so an id removed in one release and reused two releases later cannot be detected. Is a record of retired ids needed?
+- [ ] Capability ids, extension ids and option keys are never reused (*Functionalities and Extensions*; ARCH-ADR-6, *Writing a variation point*). The baseline holds only the last release, so an id removed in one release and reused two releases later cannot be detected. Is a record of retired ids needed?
 - [ ] Should the compiler check that `url` resolves as *GovStack Namespaces* says it should, for example `https://specs.govstack.global/bb-<name>/` for `govstack:spec:bb:<name>`?
