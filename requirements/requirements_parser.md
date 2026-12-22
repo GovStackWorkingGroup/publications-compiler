@@ -10,7 +10,7 @@ The rules are set in the Specification Framework:
 | *Requirements* | What a requirement is, how its statement is written, its identifier, its classifiers, its interaction type, and options and conditions |
 | *Functionalities and Extensions* | Capabilities, and the core and extensions functionalities belong to |
 
-Some checks follow decisions that are proposed and not yet taken: ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options and conditional requirements), ARCH-ADR-8 (verification inferred from `interaction`) and ARCH-TDR-1 (capabilities). Others follow ARCH-ADR-7 (core and extensions), which the Architecture Working Group adopted. Each such check names its decision.
+Some checks follow architecture decisions, and each such check names its decision. The Architecture Working Group has adopted ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options), ARCH-ADR-7 (core and extensions) and ARCH-TDR-1 (capabilities). ARCH-ADR-8 (verification inferred from `interaction`) and ARCH-ADR-9 (conditional requirements, which ARCH-ADR-6 no longer covers) are proposed and not yet taken. The checks on options and conditions have not yet been brought in line with ARCH-ADR-6 as adopted.
 
 ```yaml
 ---
@@ -184,7 +184,7 @@ The machine-checkable parts of a well-formed requirement statement (*Requirement
 - [ ] The format of `contract` is open (*Requirements*, question 4). Once it is a publication identifier with a defined anchor syntax, the compiler can check it.
 - [ ] *Introductory Chapters*, *Interfaces*: every interface is realised by a requirement of the matching `interaction`, and every requirement that is not `INTERNAL` realises a listed interface. Checking this needs the compiler to read the *Interfaces* table of the Technical Overview, which is free Markdown today.
 - [ ] req-40 assumes the Building Block is named by `name` in `metadata.yml`, such as "Wallet". A specification whose statements use another form, such as "The Wallet Building Block", gets no warning; one that uses an abbreviation gets one.
-- [ ] ARCH-ADR-6 is proposed, and still writes `observability` in its examples and checks that an option's `extension` is "declared in `metadata.yml`". Under ARCH-ADR-7, as adopted, extensions are declared by their folders. This file reads ARCH-ADR-6 in the layout of ARCH-ADR-7 and without `observability` (ARCH-ADR-8).
+- [x] ARCH-ADR-6 wrote `observability` in its examples and declared extensions in `metadata.yml`. Settled: as adopted, it does neither, and an option's `extension` is the `id` in the front matter of the extension's `introduction.md` (ARCH-ADR-7).
 - [ ] ARCH-ADR-6, rule 2, sets the `observability` of a variation point from its options. Under ARCH-ADR-8 a variation point has no `interaction`, so req-61 gives it the method `options` instead. GovMarket needs to accept that value, or the two ADRs need to agree another one.
 - [ ] ARCH-ADR-6, question 3: whether an option added later to an accepted variation point takes its `n.m` number when it is added, or only when it is accepted. req-34 and req-48 apply the second reading, as for every requirement.
 - [ ] ARCH-ADR-6, question 4: whether an option may name the options of another variation point it works with. The Wallet writes `presented_by` on its credential type options. Until the question is settled, req-16 warns about it, and the compiler does not check that the names are options.
