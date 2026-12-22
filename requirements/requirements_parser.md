@@ -7,10 +7,10 @@ The rules are set in the Specification Framework:
 | Chapter | Sets |
 |---|---|
 | *Structure of Specifications*, *Functionality files* | The file format |
-| *Requirements* | What a requirement is, how its statement is written, its identifier, its classifiers, its interaction type, and options and conditions |
+| *Requirements* | What a requirement is, how its statement is written, its identifier, its classifiers, its interaction type, and options |
 | *Functionalities and Extensions* | Capabilities, and the core and extensions functionalities belong to |
 
-Some checks follow decisions that are proposed and not yet taken: ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options and conditional requirements), ARCH-ADR-8 (verification inferred from `interaction`) and ARCH-TDR-1 (capabilities). Others follow ARCH-ADR-7 (core and extensions), which the Architecture Working Group adopted. Each such check names its decision.
+Some checks follow architecture decisions, and each such check names its decision. The Architecture Working Group has adopted ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options), ARCH-ADR-7 (core and extensions) and ARCH-TDR-1 (capabilities). ARCH-ADR-8 (verification inferred from `interaction`) and ARCH-ADR-9 (conditional requirements, which ARCH-ADR-6 no longer covers) are proposed and not yet taken.
 
 ```yaml
 ---
@@ -20,7 +20,7 @@ description: |
 realises: [] # ids of capabilities declared in metadata.yml
 conformance: CORE # CORE, EXTENSION; must agree with the folder of the file
 extension: # id of the extension, the name of its folder; only when conformance is EXTENSION
-applies_when: [] # optional: keys of options or ids of extensions; applies to every requirement in the file
+applies_when: [] # optional (ARCH-ADR-9, proposed): keys of options or ids of extensions; applies to every requirement in the file
 requirements:
   - id: '1'
     status: ACCEPTED # DRAFT, WITHDRAWN, CANDIDATE, ACCEPTED, PUBLISHED, DEPRECATED
@@ -28,8 +28,8 @@ requirements:
     mutability: # IMMUTABLE, EXTENSIBLE, REPLACEABLE, INAPPLICABLE
     interaction: # SERVICE_API, CONSUMED_API, PROTOCOL, EVENT, USER_INTERFACE, DEVICE, FILE, INTERNAL
     contract: # where the contract is defined, when it is defined elsewhere
-    applies_when: [] # optional: the requirement applies if the solution meets any of these
-    applies_when_all: [] # optional: the requirement applies only if the solution meets all of these
+    applies_when: [] # optional (ARCH-ADR-9, proposed): the requirement applies if the solution meets any of these
+    applies_when_all: [] # optional (ARCH-ADR-9, proposed): the requirement applies only if the solution meets all of these
     statement: <one sentence>
     documentation: <Markdown; for an INTERNAL requirement, the evidence a vendor produces>
     api_operation_id:
@@ -41,10 +41,9 @@ requirements:
     statement: <one sentence naming the choice>
     select:
       min: 1 # default 1
-      max: # optional, default no maximum
     options:
       - id: '30.1'
-        key: pass # optional: only when another requirement names it
+        key: pass # optional: only when the option is named elsewhere, such as in a conformance declaration or an extending specification
         status: ACCEPTED
         level: OPTION
         interaction: FILE
@@ -67,7 +66,8 @@ requirements:
 - requirements_parser#req-4: fail if two functionality files have the same `title`, in the same module or in different ones.
 - requirements_parser#req-5: accept a `requirements` list with no entries only if the body is not empty, and warn.
 - requirements_parser#req-22: warn if `description` is missing or empty. If the file has `capability` and no `description`, read `capability` as `description`, and warn that the field is renamed (ARCH-TDR-1).
-- requirements_parser#req-41: warn if a functionality file has `cardinality`, and do not read it. The message says that a choice between requirements is a variation point with `select` (ARCH-ADR-6), and that `ONE_OF` becomes `min: 1, max: 1` and `ONE_OR_MORE` becomes `min: 1`.
+- ~~requirements_parser#req-41~~: `DEPRECATED`. `select` has no `max` (ARCH-ADR-6), see req-71.
+- requirements_parser#req-71: warn if a functionality file has `cardinality`, and do not read it. The message says that a choice between requirements is a variation point with `select` (ARCH-ADR-6), that `ONE_OF` and `ONE_OR_MORE` both become `min: 1`, and that `ONE_OF` loses its limit of one, because a variation point has no maximum.
 
 ### Capabilities
 
@@ -134,31 +134,32 @@ How a requirement is verified follows from its `interaction` (ARCH-ADR-8). A req
 
 ## Variation points and options
 
-A variation point is a requirement that a solution meets by meeting at least a number of its options. It cannot be skipped. Its options are listed beneath it, each a requirement of level `OPTION` (ARCH-ADR-6; *Requirements*, *Options and conditions*).
+A variation point is a requirement that a solution meets by meeting at least a number of its options. It cannot be skipped. Its options are listed beneath it, each a requirement of level `OPTION` (ARCH-ADR-6; *Requirements*, *Options*). The rule numbers below are those of ARCH-ADR-6, *Rules*.
 
 - requirements_parser#req-42: read a requirement that has `select` as a variation point, and every entry of its `options` list as a requirement nested in it, checked by every rule of this file. Fail if a requirement has `options` and no `select`, or `select` and no `options`.
-- requirements_parser#req-43: fail if a variation point has fewer than two options. A choice that a solution may skip entirely is not a variation point: it is a set of `RECOMMENDED` requirements or an extension profile.
-- requirements_parser#req-44: fail if `select` is not a map, if `min` is set and is not an integer of at least 1 and at most the number of options, or if `max` is set and is not an integer of at least `min` and at most the number of options. Treat a missing `min` as 1. Warn for any other key of `select`.
+- requirements_parser#req-43: fail if a variation point has fewer than two options. A choice that a solution may skip entirely is not a variation point: it is a set of `RECOMMENDED` requirements or an extension (rule 1).
+- ~~requirements_parser#req-44~~: `DEPRECATED`. `select` has no `max` (ARCH-ADR-6), see req-72.
+- requirements_parser#req-72: fail if `select` is not a map, or if `min` is set and is not an integer of at least 1 and at most the number of options (rule 1). Treat a missing `min` as 1. Warn for any other key of `select`; for `max`, the message says that a variation point has no maximum.
 - requirements_parser#req-45: fail if a variation point has `interaction`, `api_operation_id` or `test`. It states the choice and nothing else, and is verified by counting the options that pass (rule 2).
 - requirements_parser#req-46: fail if a requirement that is not in the `options` list of a variation point has level `OPTION`, and if an option has a level other than `OPTION`.
-- requirements_parser#req-47: fail if an option has `select` or `options`. Choices that follow from an option are separate variation points with `applies_when` (rule 5).
+- requirements_parser#req-47: fail if an option has `select` or `options`. A choice that follows from an option is a separate variation point, placed where it applies, such as in the extension that meets the option (rules 3 and 6).
 - requirements_parser#req-48: when an option has an `id`, fail unless its variation point has an `id` and the option's `id` is that `id`, a full stop and a decimal number without a leading zero, such as `30.2`. Fail if two options of one variation point have the same number.
 - requirements_parser#req-49: when an option has a `key`, fail if the key uses anything but lowercase letters, digits and hyphens, or if it is the key of another option or the id of an extension of the specification.
 - requirements_parser#req-50: when an option has `extension`, fail if it is not the id of an extension (`modules_parser.md`), and fail if the option has `interaction`, `api_operation_id` or `test`: the extension's tests are its test. An option without `extension` is checked by req-35 and req-60 like any other requirement.
-- requirements_parser#req-51: fail for every variation point in a functionality of the core of which fewer than `min` options have no `extension`. The core must be met without any extension (rule 4).
+- requirements_parser#req-51: fail for every variation point in a functionality of the core of which fewer than `min` options have no `extension`. The core must be met without any extension (rule 5). ARCH-ADR-9 decides this rule, and prevails where it differs.
 - requirements_parser#req-52: warn for every `PUBLISHED` `REQUIRED` variation point with fewer than `min` `PUBLISHED` options. Only published options count towards `min`, so no solution can conform. A variation point that is not yet published takes no part in conformance and is not checked.
 - requirements_parser#req-65: skip req-19 for options. An option does not bind on its own, so an obligation word in its statement cannot be compared with its level.
 - requirements_parser#req-58: warn if a requirement or a functionality has `option_of`, and do not read it. The message says that an option is listed under `options` of its variation point.
 
 ## Conditions
 
-A conditional requirement applies only when the solution meets a given option or claims a given extension. It is reported as not applicable otherwise (ARCH-ADR-6; ARCH-ADR-7, rule 6).
+A conditional requirement applies only when the solution meets a given option or claims a given extension. It is reported as not applicable otherwise (ARCH-ADR-9, proposed; ARCH-ADR-7, rule 6). ARCH-ADR-6 no longer covers conditions, so the checks in this section may change when ARCH-ADR-9 is decided.
 
 - requirements_parser#req-53: fail if `applies_when` or `applies_when_all`, on a requirement or in the front matter of a functionality, is not a list of strings, and for every entry that is neither the `key` of an option nor the id of an extension of the specification. The core cannot be a condition: every solution meets it.
 - requirements_parser#req-54: apply the `applies_when` and `applies_when_all` of a functionality to every requirement in its file. A requirement with conditions of its own applies only when both its own conditions and the functionality's hold.
 - requirements_parser#req-55: fail if a requirement is conditional on itself: on the key of one of its own options, or, through the variation points the condition names and their own conditions, on a key that leads back to it.
-- requirements_parser#req-56: warn if `statement` begins with "When" or "If" and the requirement has no condition, of its own or from its functionality. The message says to move the condition into `applies_when` and write the statement without it (rule 7).
-- requirements_parser#req-57: warn for every `key` that no `applies_when` or `applies_when_all` in the specification names. An option that nothing refers to needs no key.
+- requirements_parser#req-56: warn if `statement` begins with "When" or "If" and the requirement has no condition, of its own or from its functionality. The message says to move the condition into `applies_when` and write the statement without it (ARCH-ADR-9, rule 1).
+- ~~requirements_parser#req-57~~: `DEPRECATED`. An option's key is also used in conformance declarations, in GovMarket and in extending specifications (ARCH-ADR-6), which the compiler does not read, so it cannot tell that a key is unused.
 
 ## Statement
 
@@ -184,11 +185,13 @@ The machine-checkable parts of a well-formed requirement statement (*Requirement
 - [ ] The format of `contract` is open (*Requirements*, question 4). Once it is a publication identifier with a defined anchor syntax, the compiler can check it.
 - [ ] *Introductory Chapters*, *Interfaces*: every interface is realised by a requirement of the matching `interaction`, and every requirement that is not `INTERNAL` realises a listed interface. Checking this needs the compiler to read the *Interfaces* table of the Technical Overview, which is free Markdown today.
 - [ ] req-40 assumes the Building Block is named by `name` in `metadata.yml`, such as "Wallet". A specification whose statements use another form, such as "The Wallet Building Block", gets no warning; one that uses an abbreviation gets one.
-- [ ] ARCH-ADR-6 is proposed, and still writes `observability` in its examples and checks that an option's `extension` is "declared in `metadata.yml`". Under ARCH-ADR-7, as adopted, extensions are declared by their folders. This file reads ARCH-ADR-6 in the layout of ARCH-ADR-7 and without `observability` (ARCH-ADR-8).
-- [ ] ARCH-ADR-6, rule 2, sets the `observability` of a variation point from its options. Under ARCH-ADR-8 a variation point has no `interaction`, so req-61 gives it the method `options` instead. GovMarket needs to accept that value, or the two ADRs need to agree another one.
-- [ ] ARCH-ADR-6, question 3: whether an option added later to an accepted variation point takes its `n.m` number when it is added, or only when it is accepted. req-34 and req-48 apply the second reading, as for every requirement.
-- [ ] ARCH-ADR-6, question 4: whether an option may name the options of another variation point it works with. The Wallet writes `presented_by` on its credential type options. Until the question is settled, req-16 warns about it, and the compiler does not check that the names are options.
-- [ ] ARCH-ADR-6, question 6: whether `select` keeps `max`. req-44 accepts it.
-- [ ] ARCH-ADR-6 does not say how the conditions of a functionality and of one of its requirements combine. req-54 requires both to hold.
+- [x] ARCH-ADR-6 wrote `observability` in its examples and declared extensions in `metadata.yml`. Settled: as adopted, it does neither, and an option's `extension` is the `id` in the front matter of the extension's `introduction.md` (ARCH-ADR-7).
+- [x] How a variation point is verified. Settled: by counting the options that pass (ARCH-ADR-6, rule 2), which req-61 calls `options`. Whether GovMarket accepts that value is open in `renderer.md`.
+- [x] Whether an option takes its `n.m` number when it is added or when it is accepted. Settled: when it is accepted, like any requirement (ARCH-ADR-6), as req-34 and req-48 check.
+- [x] Whether an option may name the options of another variation point it works with (`presented_by`). Settled: not for now. ARCH-ADR-6 leaves it for a later decision, and req-16 warns about the field.
+- [x] Whether `select` keeps `max`. Settled: it does not (ARCH-ADR-6), see req-72.
+- [ ] An extending specification may narrow a variation point by raising `min` or listing the options it accepts (ARCH-ADR-6, *Extending specifications*). No field carries the accepted options yet, so the compiler cannot check that at least `min` remain or that no option is added.
+- [ ] An option met by claiming an extension cannot be met before that extension is `PUBLISHED` (ARCH-ADR-6). req-52 counts the option by its own `status` only. Should it also leave out an option whose extension is not published?
+- [ ] Conditions wait for ARCH-ADR-9. As proposed, it says that the conditions of a functionality and of one of its requirements must both hold, as req-54 does.
 - [ ] Whether the statement of an option uses an obligation word. ARCH-ADR-6 writes options without one ("The Wallet adds a pass…"), and req-65 does not check it.
 - [ ] req-56 recognises a condition in prose by its first word only. "Where", "Once" and "Unless" are not caught.
