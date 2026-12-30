@@ -42,7 +42,7 @@ Before any check, on the `release` event.
   ---
   urn: govstack:spec:bb:wallet
   version: 1.2.0
-  url: https://specs.govstack.global/bb-wallet/1.2.0
+  url: https://specs.govstack.global/bb/wallet/1.2.0
   release: https://github.com/GovStackWorkingGroup/bb-wallet/releases/tag/v1.2.0
   date: 2026-06-14
   decided_by: govstack:team:editorial-committee

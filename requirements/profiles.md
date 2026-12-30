@@ -56,7 +56,8 @@ Every profile runs these checks. They are listed in *Compiling Publications*, *C
 
 ## spec profile
 
-- profiles#req-12: read the conformance profiles with `conformance_profile_parser.md`, then parse every functionality file listed under `conformance-profiles` in `toc.yml`, or under `requirements` in the legacy layout, with `requirements_parser.md`.
+- ~~profiles#req-12~~: `DEPRECATED`. `conformance_profile_parser.md` is replaced by `modules_parser.md` (ARCH-ADR-7, as adopted), see req-16.
+- profiles#req-16: read the modules with `modules_parser.md` (req-1 to req-13, req-19 and req-20), then parse every functionality file listed under `modules` in `toc.yml`, or under `requirements` in the legacy layout, with `requirements_parser.md`, then check that the folders and the `conformance` and `extension` fields agree (`modules_parser#req-14` and `req-15`), and the status of each extension against the status of its requirements (`modules_parser#req-21` to `req-24`).
 - profiles#req-13: run `requirement_id_checker.md`.
 - profiles#req-14: render the requirement index (`renderer.md`).
 
