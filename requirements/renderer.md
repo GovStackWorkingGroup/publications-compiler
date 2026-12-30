@@ -9,8 +9,8 @@ Renders the book: a static website of one version of a publication. The outputs 
 
 ## The book
 
-- renderer#req-3: write the book of the version to `<output>/<path>/`, where `<path>` is the path of the version URL (`metadata_parser#req-17`). For example, `<output>/bb-wallet/1.2.0/`.
-- renderer#req-4: if the version is marked `latest`, also write it to the path of `url`.
+- renderer#req-3: write the book of the version to `<output>/<path>/`, where `<path>` is the path of the version URL (`metadata_parser#req-17`). For example, `<output>/bb/wallet/1.2.0/`.
+- renderer#req-4: if the version is marked `latest`, also write it to the publication path (`metadata_parser#req-33`).
 - renderer#req-5: title the book with `name` followed by the name of the publication type, read from the profile and the `urn`. For example, `name: Wallet` and `urn: govstack:spec:bb:wallet` give *Wallet Building Block Specification*.
 - renderer#req-6: render a front page with the title, `abstract`, the version, its `release_date` and `short_description`, the `urn`, the owner group and the authors with their roles.
 - renderer#req-7: render a navigation that follows `toc.yml`: sections, then subsections as headings, then pages, in the order listed.
