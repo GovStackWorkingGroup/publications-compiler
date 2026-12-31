@@ -41,13 +41,9 @@ class _Reader:
 
     def read(self) -> None:
         sections, ctx = self.sections, self.ctx
-        # The framework explains its modules in chapters. Without a type, any body is accepted.
-        both = ctx.extension == "specification-framework"
-        if both:
-            bodies = ("chapters", "modules")
-        elif ctx.is_spec:
+        if ctx.is_spec:
             bodies = ("modules", "requirements")
-        else:
+        else:  # without a type, any body is accepted
             bodies = BODIES if ctx.extension is None else ("chapters",)
         order = ["introduction", *bodies, "resources"]
         for key in sections:
@@ -56,7 +52,7 @@ class _Reader:
                 self.add(2, f"the section `{key}` is not one of {allowed}", sections.line_of(key))
         known = [key for key in sections if key in order]
         present = [key for key in known if key in bodies]
-        if len(present) > 1 and not both:
+        if len(present) > 1:
             message = f"more than one body section: {', '.join(present)}"
             self.add(2, message, sections.line_of(present[1]))
         if known != sorted(known, key=order.index):
@@ -66,11 +62,10 @@ class _Reader:
         if empty(sections.get("introduction")):
             message = "`introduction` is missing or empty"
             self.add(17, message, sections.line_of("introduction"))
-        for choice in [(name,) for name in bodies] if both else [bodies]:
-            if all(empty(sections.get(name)) for name in choice):
-                wanted = " or ".join(f"`{name}`" for name in choice)
-                line = sections.line_of(next((name for name in choice if name in sections), ""))
-                self.add(18, f"the body section, {wanted}, is missing or empty", line)
+        if all(empty(sections.get(name)) for name in bodies):
+            wanted = " or ".join(f"`{name}`" for name in bodies)
+            line = sections.line_of(next((name for name in bodies if name in sections), ""))
+            self.add(18, f"the body section, {wanted}, is missing or empty", line)
         # The pages of a body section that is not accepted are read too, so that they are not also
         # reported as files that are not listed.
         for key in (name for name in sections if name in {*order, *BODIES}):

@@ -5,7 +5,7 @@ from datetime import date
 from urllib.parse import urlsplit
 
 from .context import Context
-from .namespaces import extension_of, namespace_of, publication_path, replacement_of
+from .namespaces import namespace_of, publication_path, replacement_of, type_of
 from .yamlio import YamlError, YList, YMap, empty
 
 FILE = "metadata.yml"
@@ -41,7 +41,7 @@ def read(ctx: Context) -> None:
     urn = data.get("urn")
     if isinstance(urn, str) and URN.fullmatch(urn) and not replacement_of(urn):
         ctx.urn = urn
-        ctx.choose(extension_of(urn))
+        ctx.choose(*type_of(urn))
 
 
 def run(ctx: Context) -> None:
@@ -244,6 +244,7 @@ def _publication(ctx: Context, data: YMap, versions: list[YMap]) -> None:
         "name": data.get("name"),
         "urn": data.get("urn"),
         "extension": ctx.extension,
+        "type": ctx.type,
         "version": version,
         "pre_release": "-" in version if version else None,
         "path": path,

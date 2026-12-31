@@ -1,6 +1,6 @@
 # Repository layout
 
-Checks the folders and files at the root of a publication repository. The layout is set in the Specification Framework, chapter *Compiling Publications*, section *Repository layout*. The `modules/` folder of a specification is set in the Specification Framework, *Structure of Specifications*, *Modules* (ARCH-ADR-7).
+Checks the folders and files at the root of a publication repository. The layout is set in the Specification Framework, *Repository and Compilation*, *Repository Layout*. The `modules/` folder of a specification is set in the Specification Framework, *Modules and Functionalities*, *Modules* (ARCH-ADR-7).
 
 ```text
 .
@@ -19,8 +19,8 @@ Checks the folders and files at the root of a publication repository. The layout
 - repository_layout#req-1: fail if `metadata.yml`, `authors.yml` or `toc.yml` is missing.
 - repository_layout#req-2: fail if any of the folders `ADR/`, `assets/`, `introduction/` or `resources/` is missing. A folder that holds only a `.keep` file counts as present and empty.
 - ~~repository_layout#req-3~~: `DEPRECATED`. `requirements/` is replaced by `conformance-profiles/` (ARCH-ADR-7), see req-15 and req-16.
-- repository_layout#req-4: outside the spec profile, and in the Specification Framework, fail if `chapters/` is missing.
-- repository_layout#req-5: fail if `chapters/` and the body folder of a specification (`modules/`, or `requirements/` in the legacy layout) both hold a file that `toc.yml` lists. The Specification Framework has both, and its extension has no such rule.
+- repository_layout#req-4: outside the spec profile, fail if `chapters/` is missing.
+- repository_layout#req-5: fail if `chapters/` and the body folder of a specification (`modules/`, or `requirements/` in the legacy layout) both hold a file that `toc.yml` lists.
 - repository_layout#req-6: fail if `.github/CODEOWNERS` is missing, or does not name `@GovStackWorkingGroup/editorial-committee` as owner of `/metadata.yml`.
 - repository_layout#req-7: fail if `.github/workflows/compile.yml` is missing, or does not call `GovStackWorkingGroup/publications-compiler/.github/workflows/compile.yml` on `pull_request` and on `release` of type `published`.
 - repository_layout#req-8: warn for every file or folder at the root that is not in the layout above, except `README.md`, `LICENSE`, `CHANGELOG.md`, `RELEASE_NOTES.md`, and files and folders whose name starts with `.`.
@@ -32,7 +32,7 @@ Checks the folders and files at the root of a publication repository. The layout
 
 ## File and folder names
 
-The naming rule is set in the Specification Framework, chapter *Compiling Publications*, section *Repository layout*: "Files listed in `toc.yml` are named using `snake_case`, except for requirement files, which are named using `kebab-case`. Other files, such as those under `resources/` and `assets/`, can have any name." Under ARCH-ADR-7, requirement files are functionality files, and the folders of extensions are named in `kebab-case` too. Other folder names do not follow it; a folder is allowed only if the layout above lists it.
+The naming rule is set in the Specification Framework, *Repository and Compilation*, *Repository Layout*: "Files listed in `toc.yml` are named using `snake_case`, except for requirement files, which are named using `kebab-case`. Other files, such as those under `resources/` and `assets/`, can have any name." Under ARCH-ADR-7, requirement files are functionality files, and the folders of extensions are named in `kebab-case` too. Other folder names do not follow it; a folder is allowed only if the layout above lists it.
 
 A file name is checked without its extension. `snake_case` is lower-case letters and digits, separated by single underscores, starting with a letter, for example `data_model`. `kebab-case` is the same with single hyphens, for example `credential-intake`. The extension is lower case.
 

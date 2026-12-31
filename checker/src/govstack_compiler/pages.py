@@ -8,6 +8,7 @@ from . import markdown, tags
 from .context import Context, Page
 from .layout import is_functionality
 from .markdown import Line
+from .ruleset import PUBLICATION
 from .yamlio import YamlError, YList, YMap, empty, load
 
 COMMON_KEYS = {"title", "status", "authors", "references"}
@@ -112,7 +113,7 @@ class _MarkdownPage:
             self.link(link.target, link.index, link.image)
         for tag in root.walk():
             self.tag_links(tag)
-        if ctx.extension == "ra":
+        if ctx.type == "reference-architecture":
             self.obligations(tokens)
 
     # Front matter and title
@@ -133,10 +134,9 @@ class _MarkdownPage:
             return YMap()
         for key in data:
             line = data.line_of(key)
-            if key == "requirements" and ctx.extension in ("guides", "ra"):
-                check = "profiles#req-9" if ctx.extension == "guides" else "profiles#req-10"
+            if key == "requirements" and ctx.extension == PUBLICATION:
                 message = "the page has `requirements`; only a specification states them"
-                ctx.report.add(check, message, self.path, line)
+                ctx.report.add("profiles#req-9", message, self.path, line)
             elif key not in self.accepted_keys():
                 message = f"unknown front matter key `{key}`"
                 ctx.report.add("page_parser#req-4", message, self.path, line)

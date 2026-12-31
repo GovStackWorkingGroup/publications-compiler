@@ -9,7 +9,7 @@ from conftest import GUIDE, METADATA, SPEC
 from govstack_compiler import output
 from govstack_compiler.authors import person_id
 from govstack_compiler.cli import main
-from govstack_compiler.namespaces import extension_of, publication_path
+from govstack_compiler.namespaces import publication_path, type_of
 from govstack_compiler.yamlio import YamlError, load
 
 OVERVIEW = "introduction/overview.md"
@@ -154,22 +154,26 @@ def test_person_id(name, expected):
 
 
 @pytest.mark.parametrize(
-    ("urn", "extension", "path"),
+    ("urn", "rules", "path"),
     [
-        ("govstack:process", "process", "/process/"),
-        ("govstack:ra:architecture", "ra", "/ra/architecture/"),
-        ("govstack:ra:a:b", None, None),
-        ("govstack:spec", "specification-framework", "/specification-framework/"),
-        ("govstack:spec:cfr", "cross-functional-requirements", "/cfr/"),
-        ("govstack:spec:bb:wallet", "building-block", "/bb/wallet/"),
-        ("govstack:guide:x", "guides", "/guide/x/"),
-        ("govstack:terminology", "terminologies", "/terminologies/"),
-        ("govstack:terminology:common", "terminologies", None),
-        ("govstack:other", None, None),
+        ("govstack:process", ("publication", "process"), "/process/"),
+        (
+            "govstack:ra:architecture",
+            ("publication", "reference-architecture"),
+            "/ra/architecture/",
+        ),
+        ("govstack:ra:a:b", (None, None), None),
+        ("govstack:spec", ("normative", "specification-framework"), "/specification-framework/"),
+        ("govstack:spec:cfr", ("normative", "cross-functional-requirements"), "/cfr/"),
+        ("govstack:spec:bb:wallet", ("normative", "building-block"), "/bb/wallet/"),
+        ("govstack:guide:x", ("publication", "guide"), "/guide/x/"),
+        ("govstack:terminology", ("publication", "terminology"), "/terminologies/"),
+        ("govstack:terminology:common", ("publication", "terminology"), None),
+        ("govstack:other", (None, None), None),
     ],
 )
-def test_namespaces(urn, extension, path):
-    assert (extension_of(urn), publication_path(urn)) == (extension, path)
+def test_namespaces(urn, rules, path):
+    assert (type_of(urn), publication_path(urn)) == (rules, path)
 
 
 @pytest.mark.parametrize("text", ["a: &x [*x]", "? [a]\n: b", "a: *gone", "- [" * 3000, "\x00"])
@@ -226,9 +230,9 @@ def test_json(compile, tmp_path, capsys):
     report = json.loads(capsys.readouterr().out)
     assert (report["passed"], report["errors"]) == (False, 1)
     assert report["diagnostics"][0]["requirement"] == "authors_compiler#req-1"
-    assert report["diagnostics"][0]["rule"] == "core/authors"
-    assert report["rules"] == ["core", "building-block", "specification"]
-    assert "core/publication-identifier" in [s["check"] for s in report["skipped"]]
+    assert report["diagnostics"][0]["rule"] == "core/metadata-and-authors"
+    assert report["rules"] == ["core", "normative"]
+    assert "core/metadata-and-authors" in [s["check"] for s in report["skipped"]]
 
 
 def test_text_of_a_publication_cannot_issue_workflow_commands(

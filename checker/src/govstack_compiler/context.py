@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 
 from .diagnostics import Report
 from .repository import Repository
-from .ruleset import Ruleset
+from .ruleset import NORMATIVE, Ruleset
 from .yamlio import YamlError, YList, YMap, load
 
 
@@ -41,7 +41,8 @@ class Context:
     # Written by metadata
     metadata: YMap | None = None
     urn: str | None = None
-    extension: str | None = None  # the extension of the framework for this type of publication
+    extension: str | None = None  # the extension of the framework this publication follows
+    type: str | None = None  # the option of that extension for this type of publication
     publication: dict = field(default_factory=dict)
     # Written by toc
     toc: Toc | None = None
@@ -51,14 +52,14 @@ class Context:
     def __post_init__(self) -> None:
         self.choose(None)
 
-    def choose(self, extension: str | None) -> None:
+    def choose(self, extension: str | None, type: str | None = None) -> None:
         """Apply the rules of a type of publication. Without one, only the core applies."""
-        self.extension = extension
-        self.report.ruleset = Ruleset(extension, self.strict)
+        self.extension, self.type = extension, type
+        self.report.ruleset = Ruleset(extension, type, self.strict)
 
     @property
     def is_spec(self) -> bool:
-        return "specification" in self.report.ruleset.modules
+        return NORMATIVE in self.report.ruleset.modules
 
     @property
     def may_be_spec(self) -> bool:

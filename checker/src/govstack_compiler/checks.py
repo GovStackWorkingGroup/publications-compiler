@@ -46,7 +46,6 @@ CHECKS = frozenset(
         "metadata_parser#req-35",
         "profiles#req-2",
         "profiles#req-9",
-        "profiles#req-10",
         "profiles#req-11",
         "authors_compiler#req-1",
         "authors_compiler#req-2",

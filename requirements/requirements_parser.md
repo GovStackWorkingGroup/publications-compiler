@@ -6,9 +6,9 @@ The rules are set in the Specification Framework:
 
 | Chapter | Sets |
 |---|---|
-| *Structure of Specifications*, *Functionality files* | The file format |
+| *Modules and Functionalities*, *Functionality files* | The file format |
 | *Requirements* | What a requirement is, how its statement is written, its identifier, its classifiers, its interaction type, and options |
-| *Functionalities and Extensions* | Capabilities, and the core and extensions functionalities belong to |
+| *Modules and Functionalities* | Capabilities, and the core and extensions functionalities belong to |
 
 Some checks follow architecture decisions, and each such check names its decision. The Architecture Working Group has adopted ARCH-ADR-5 (requirement status and numbering), ARCH-ADR-6 (options), ARCH-ADR-7 (core and extensions), ARCH-ADR-8 (`observability` mandatory, `interaction` optional) and ARCH-TDR-1 (capabilities). It has not adopted the conditional requirements proposed in ARCH-ADR-9: a requirement that follows from a choice is written in an extension.
 
@@ -70,7 +70,7 @@ requirements:
 
 ### Capabilities
 
-A functionality names the capabilities it realises. Capabilities are declared in `metadata.yml` (`metadata_parser#req-24`). *Functionalities and Extensions*, *Capabilities and functionalities*, rules 1 and 2.
+A functionality names the capabilities it realises. Capabilities are declared in `metadata.yml` (`metadata_parser#req-24`). *Modules and Functionalities*, *Capabilities and functionalities*, rules 1 and 2.
 
 - requirements_parser#req-23: fail if `realises` is missing, empty, or not a list of strings.
 - requirements_parser#req-24: fail for every id in `realises` that is not declared under `capabilities` in `metadata.yml`.
@@ -114,10 +114,10 @@ A functionality is in the core or in one extension (ARCH-ADR-7). Its `conformanc
 - ~~requirements_parser#req-36~~: `DEPRECATED`. `interaction` is optional and is not suggested from `type` (ARCH-ADR-8), see req-73.
 - requirements_parser#req-73: if a requirement has the field `type`, warn that it is no longer used, and do not read it as `interaction`. The message says that `interaction` is optional, and is filled in only when it is known.
 - ~~requirements_parser#req-12~~: `DEPRECATED`. `type` is replaced by `interaction`, see req-37.
-- requirements_parser#req-37: fail if `interaction` is `SERVICE_API` and `api_operation_id` is empty. *Requirements*, *Interaction types*, rule 2.
+- requirements_parser#req-37: fail if `interaction` is `SERVICE_API` and `api_operation_id` is empty. *Requirements*, *Interaction Types*, rule 2.
 - ~~requirements_parser#req-38~~: `DEPRECATED`. `interaction` may be missing (ARCH-ADR-8), see req-74.
 - requirements_parser#req-74: warn if `api_operation_id` is set and `interaction` is set to a type other than `SERVICE_API`.
-- requirements_parser#req-39: warn if `interaction` is `CONSUMED_API`, `PROTOCOL`, `DEVICE` or `FILE` and `contract` is empty. The message says to name the contract, or to ignore the warning if this specification defines it. *Requirements*, *Interaction types*, rule 3.
+- requirements_parser#req-39: warn if `interaction` is `CONSUMED_API`, `PROTOCOL`, `DEVICE` or `FILE` and `contract` is empty. The message says to name the contract, or to ignore the warning if this specification defines it. *Requirements*, *Interaction Types*, rule 3.
 - requirements_parser#req-13: fail if `api_operation_id` is not the `operationId` of an operation in an OpenAPI file under `resources/`.
 - ~~requirements_parser#req-14~~: `DEPRECATED`. Moved to *Verification*, see req-60 and req-75.
 - requirements_parser#req-15: fail if `test` is not empty and is not a path to a file that exists under `resources/`. In the Specification Framework, `test` is a list of checks instead: fail if one is not described in this folder.
@@ -157,7 +157,7 @@ A variation point is a requirement that a solution meets by meeting at least a n
 
 ## Conditions
 
-A specification has no conditional requirements. A requirement that binds only software solutions that made a given choice is written in an extension, and the choice is an option met by claiming it (ARCH-ADR-7, rule 6; *Functionalities and Extensions*, *Requirements that look conditional*). ARCH-ADR-9 stays open, so this may change.
+A specification has no conditional requirements. A requirement that binds only software solutions that made a given choice is written in an extension, and the choice is an option met by claiming it (ARCH-ADR-7, rule 6; *Modules and Functionalities*, *Requirements that look conditional*). ARCH-ADR-9 stays open, so this may change.
 
 - ~~requirements_parser#req-53~~: `DEPRECATED`. Conditions are not adopted (ARCH-ADR-9), see req-78.
 - requirements_parser#req-78: warn if a requirement or a functionality has `applies_when` or `applies_when_all`, and do not read it. The message says that a requirement that follows from a choice is written in an extension, and that one that cannot be is brought to the Architecture Working Group (ARCH-ADR-9).
@@ -185,12 +185,12 @@ The machine-checkable parts of a well-formed requirement statement (*Requirement
 
 ## Open
 
-- [ ] *Structure of Specifications* and `bb-template` list `mutability` as `IMMUTABLE`, `EXTENSIBLE`. *Requirements*, *Mutability*, adds `REPLACEABLE` and `INAPPLICABLE`. req-8 follows *Requirements*.
+- [ ] *Modules and Functionalities*, *Functionalities* and `bb-template` list `mutability` as `IMMUTABLE`, `EXTENSIBLE`. *Requirements*, *Mutability*, adds `REPLACEABLE` and `INAPPLICABLE`. req-8 follows *Requirements*, *Classifiers*.
 - [ ] How does a specification declare that it extends another, which req-11 needs? *Requirements*, *Mutability*, writes `govstack:spec:bb:wallet#req-1 extends govstack:spec:cfr:data#req-3`, but no field carries it.
 - [x] Whether `interaction` becomes required on every requirement. Settled: no, it is optional (ARCH-ADR-8).
 - [ ] The values of `interaction` are not final (ARCH-ADR-8; *Requirements*, question 1). req-8 follows the list in *Requirements* and changes with it.
 - [ ] The format of `contract` is open (*Requirements*, question 4). Once it is a publication identifier with a defined anchor syntax, the compiler can check it.
-- [ ] *Introductory Chapters*, *Interfaces*: every interface is realised by a requirement, of the matching `interaction` if the requirement has one, and every requirement whose `interaction` is not `INTERNAL` realises a listed interface. Checking this needs the compiler to read the *Interfaces* table of the Technical Overview, which is free Markdown today.
+- [ ] *Modules and Functionalities*, *Interfaces (optional)*: every interface is realised by a requirement, of the matching `interaction` if the requirement has one, and every requirement whose `interaction` is not `INTERNAL` realises a listed interface. Checking this needs the compiler to read the *Interfaces* table of the Technical Overview, which is free Markdown today.
 - [ ] req-40 assumes the Building Block is named by `name` in `metadata.yml`, such as "Wallet". A specification whose statements use another form, such as "The Wallet Building Block", gets no warning; one that uses an abbreviation gets one.
 - [x] ARCH-ADR-6 wrote `observability` in its examples and declared extensions in `metadata.yml`. Settled: as adopted, it does neither, and an option's `extension` is the `id` in the front matter of the extension's `introduction.md` (ARCH-ADR-7).
 - [x] How a variation point is verified. Settled: by counting the options that pass (ARCH-ADR-6, rule 2), which req-75 calls `options`. Whether GovMarket accepts that value is open in `renderer.md`.

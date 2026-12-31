@@ -1,6 +1,6 @@
 # Metadata parser
 
-Reads `metadata.yml`, which identifies the publication and lists its versions. It also decides which version is being compiled. The format is set in the Specification Framework, chapter *Compiling Publications*, section *metadata.yml*. The identifier rules are set in chapter *GovStack Namespaces*.
+Reads `metadata.yml`, which identifies the publication and lists its versions. It also decides which version is being compiled. The format is set in the Specification Framework, *Metadata and Authors*, *Publication Metadata*. The identifier rules are set in chapter *GovStack Namespaces*.
 
 ## Publication fields
 
@@ -33,7 +33,7 @@ The rules are set in *GovStack Namespaces*, *Publication URLs*.
 - metadata_parser#req-16: parse each `version` as `MAJOR.MINOR[.PATCH][-SUFFIX]`. Fail if it does not parse. A version with a `SUFFIX` is a pre-release.
 - metadata_parser#req-17: derive the version URL of each version without a pre-release suffix: the publication URL (req-34) followed by `version`. For example, `urn: govstack:spec:bb:wallet` and `version: 1.2.0` give the path `/bb/wallet/1.2.0`, and the version URL `https://<PAGES_DOMAIN>/bb/wallet/1.2.0`. A pre-release has no version URL: it is not rendered (`renderer#req-1`).
 - metadata_parser#req-18: warn if a version entry has a `url_suffix` key, and ignore its value. The message says that the version URL is derived from `urn` and `version` (req-17) and that the key can be deleted. This warning replaces the one of req-19 for this key.
-- metadata_parser#req-19: warn if a version entry has a key not listed in *Compiling Publications*.
+- metadata_parser#req-19: warn if a version entry has a key not listed in *Metadata and Authors*, *Versions*.
 
 ## The version being compiled
 
@@ -43,7 +43,7 @@ The rules are set in *GovStack Namespaces*, *Publication URLs*.
 
 ## Capabilities
 
-A specification declares its capabilities in `metadata.yml`. The format is set in the Specification Framework, *Functionalities and Extensions*, section *Capabilities* (ARCH-TDR-1). The links from functionalities to them are checked in `requirements_parser.md`. Extensions are no longer declared here: each extension is declared in the front matter of `modules/extensions/<id>/introduction.md` (ARCH-ADR-7, `modules_parser.md`).
+A specification declares its capabilities in `metadata.yml`. The format is set in the Specification Framework, *Modules and Functionalities*, *Capabilities* (ARCH-TDR-1). The links from functionalities to them are checked in `requirements_parser.md`. Extensions are no longer declared here: each extension is declared in the front matter of `modules/extensions/<id>/introduction.md` (ARCH-ADR-7, `modules_parser.md`).
 
 ```yaml
 capabilities:
@@ -65,6 +65,6 @@ capabilities:
 
 ## Open
 
-- [ ] *Compiling Publications* gives `1.0-draft` and `2.0.0-rc` as versions. `1.0-draft` is not valid semantic versioning, which the Specification Framework requires (*Use semantic versioning*). req-16 accepts both forms until this is settled.
+- [ ] The framework (*Repository and Compilation*, *Compilation and Release*) gives `1.0-draft` and `2.0.0-rc` as versions. `1.0-draft` is not valid semantic versioning, which the Specification Framework requires (*Use semantic versioning*). req-16 accepts both forms until this is settled.
 - [ ] `bb-template` writes `urn: govstack:spec:<type>:<name>` and `owner_group: govstack:team:editorial-committee`. A repository created from the template fails req-7 until it is filled in. Should the compiler report placeholders such as `<name>` with a clearer message?
-- [ ] Capability ids, extension ids and option keys are never reused (*Functionalities and Extensions*; ARCH-ADR-6, *Writing a variation point*). The baseline holds only the last release, so an id removed in one release and reused two releases later cannot be detected. Is a record of retired ids needed?
+- [ ] Capability ids, extension ids and option keys are never reused (*Capabilities*, *Extension Declarations*; ARCH-ADR-6, *Writing a variation point*). The baseline holds only the last release, so an id removed in one release and reused two releases later cannot be detected. Is a record of retired ids needed?

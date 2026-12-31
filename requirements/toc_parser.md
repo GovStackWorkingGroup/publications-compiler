@@ -1,9 +1,9 @@
 # TOC parser
 
-Reads `toc.yml` and produces the ordered list of pages to render. The format is set in the Specification Framework, chapter *Compiling Publications*, section *toc.yml*. The `modules` section of a specification is set in the Specification Framework, *Structure of Specifications*, *Modules* (ARCH-ADR-7).
+Reads `toc.yml` and produces the ordered list of pages to render. The format is set in the Specification Framework, *Repository and Compilation*, *Table of Contents*. The `modules` section of a specification is set in the Specification Framework, *Modules and Functionalities*, *Modules* (ARCH-ADR-7).
 
 - toc_parser#req-1: read `toc.yml` and fail if it has no `toc` key.
-- toc_parser#req-2: accept the keys `introduction`, a body section, and `resources`, in that order. The body section is `chapters`, or for a specification `modules`, or `requirements` in the legacy layout (`repository_layout#req-19`). Fail on any other key, or if more than one body section is present. The Specification Framework has two body sections, `chapters` and then `modules`.
+- toc_parser#req-2: accept the keys `introduction`, a body section, and `resources`, in that order. The body section is `chapters`, or for a specification `modules`, or `requirements` in the legacy layout (`repository_layout#req-19`). Fail on any other key, or if more than one body section is present.
 - toc_parser#req-3: resolve each page entry as a path relative to the folder named by its key, and fail if the file does not exist. The pages of a module are resolved by req-30.
 - toc_parser#req-4: keep pages in the order they are listed.
 - toc_parser#req-5: warn for every file in `introduction/`, `chapters/`, `modules/`, `requirements/` or `resources/` that is not listed.
@@ -65,7 +65,7 @@ modules:
 ## Required sections
 
 - toc_parser#req-17: fail if `introduction` is missing or empty.
-- toc_parser#req-18: fail if the body section (`chapters`, `modules` or `requirements`) is missing or empty. The Specification Framework needs both of its body sections.
+- toc_parser#req-18: fail if the body section (`chapters`, `modules` or `requirements`) is missing or empty.
 - toc_parser#req-19: accept a missing or empty `resources`.
 - toc_parser#req-20: fail if the same file is listed twice.
 - toc_parser#req-21: fail if an entry is an absolute path or contains `..`.
@@ -76,4 +76,4 @@ modules:
 
 ## Open
 
-- [ ] *Compiling Publications* writes `terminology.yml` and `references.md`. The Specification Framework writes `terminology.md` and `references.md`. `bb-template` writes `terminology.yml` and `references.yml`. Which forms does the compiler accept?
+- [ ] The framework (*Repository and Compilation*, *Table of Contents*) writes `terminology.yml` and `references.md`. The Specification Framework writes `terminology.md` and `references.md`. `bb-template` writes `terminology.yml` and `references.yml`. Which forms does the compiler accept?

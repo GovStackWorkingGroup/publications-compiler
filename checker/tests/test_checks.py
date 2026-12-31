@@ -155,7 +155,7 @@ stated = {"chapters/first.md": "---\ntitle: F\nrequirements: []\n---\n"}
 RA = GUIDE | guide_urn("guide:wallet", "ra:wallet")
 RA["metadata.yml"] = RA["metadata.yml"].replace("/guide/", "/ra/")
 case("requirements in a guide", stated, P + "9", base=GUIDE)
-case("requirements in a reference architecture", stated, P + "10", base=RA)
+case("requirements in a reference architecture", stated, P + "9", base=RA)
 case(
     "obligation in a reference architecture",
     {"chapters/first.md": "# F\n\nIt MUST.\n\n`MUST`\n"},

@@ -2,7 +2,7 @@
 
 The compiler runs as a GitHub Action. Its code is kept in this repository, so that a change to a
 rule applies to every publication at once. Each publication calls it from a short workflow. Set in
-the Specification Framework, chapter *Compiling Publications*, section *When the compiler runs*.
+the Specification Framework, *Repository and Compilation*, *When the compiler runs*.
 
 ```yaml
 # .github/workflows/compile.yml in a publication repository
@@ -50,4 +50,4 @@ jobs:
 - [ ] The caller workflow above passes no secrets. The release job needs credentials to deploy and
   to open the records pull request. Either the caller adds `secrets: inherit` and the
   organisation holds the secrets, or a GitHub App supplies them. The `compile.yml` in
-  *Compiling Publications* and in `bb-template` changes in the first case.
+  *Repository and Compilation*, *Compilation and Release* and in `bb-template` changes in the first case.

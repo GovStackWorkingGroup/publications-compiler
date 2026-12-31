@@ -93,7 +93,7 @@ External content. The book is an archive of one version, and content served from
 
 One operation of the publication's API, rendered from the OpenAPI file in place.
 
-- tag_parser#req-26: `{% openapi src="…" operation="…" %}`, body optional and ignored. `src` names an OpenAPI file under `resources/`. It is required, except in the spec profile, where it defaults to `/resources/api.yml` (Specification Framework, *Requirements*, *Interaction types*). `src` follows the path rules of `page_parser#req-16` to `req-18`. Name the operation either by `operation`, its `operationId`, or by `path` and `method`, as GitBook does. Fail if neither or both are given.
+- tag_parser#req-26: `{% openapi src="…" operation="…" %}`, body optional and ignored. `src` names an OpenAPI file under `resources/`. It is required, except in the spec profile, where it defaults to `/resources/api.yml` (Specification Framework, *Requirements*, *Interaction Types*). `src` follows the path rules of `page_parser#req-16` to `req-18`. Name the operation either by `operation`, its `operationId`, or by `path` and `method`, as GitBook does. Fail if neither or both are given.
 - tag_parser#req-27: fail if `src` is not a valid OpenAPI 3 file, or if it has no operation with that `operationId`, or with that `path` and `method`. Pass the operation's `operationId` to the bundle in every case, so that the renderer links it to the requirements whose `api_operation_id` names it (`requirements_parser#req-13`).
 
 ## Include

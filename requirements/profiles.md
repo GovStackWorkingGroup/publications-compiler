@@ -1,24 +1,25 @@
 # Rulesets
 
-A ruleset is the set of rules a publication follows: requirements of the Specification Framework (`govstack:spec`). They are set there, in `modules/`, and described in its chapter *Compiling Publications*, section *Rulesets*. The compiler implements the checks that verify them. This file keeps the prefix `profiles`, from when each type of publication had a compilation profile.
+A ruleset is the set of rules a publication follows: requirements of the Specification Framework (`govstack:spec`). They are set there, in `modules/`, and described in its *Technical Overview*. The compiler implements the checks that verify them. This file keeps the prefix `profiles`, from when each type of publication had a compilation profile.
 
 ## Reading the rules
 
 - profiles#req-17: read the rules from the copy of the modules of the Specification Framework that the compiler carries. Record the commit the copy was made from. Never read them from the publication being checked, not even when it is the Specification Framework itself, so that a change to a rule does not decide whether that change passes.
-- profiles#req-18: apply the core to every publication, and the extension of its type, found from the `urn`:
+- profiles#req-18: apply the core to every publication, and the extension and the option for its type, found from the `urn`:
 
-  | `urn` | Extension |
-  |---|---|
-  | `govstack:process` | `process` |
-  | `govstack:ra:<name>` | `ra` |
-  | `govstack:spec` | `specification-framework` |
-  | `govstack:spec:cfr` | `cross-functional-requirements` |
-  | `govstack:spec:bb:<name>` | `building-block` |
-  | any other `govstack:spec:<...>` | `specification` |
-  | `govstack:guide:<name>` | `guides` |
-  | `govstack:terminology`, `govstack:terminology:<...>` | `terminologies` |
+  | `urn` | Extension | Option |
+  |---|---|---|
+  | `govstack:process` | `publication` | `process` |
+  | `govstack:ra:<name>` | `publication` | `reference-architecture` |
+  | `govstack:guide:<name>` | `publication` | `guide` |
+  | `govstack:terminology`, `govstack:terminology:<...>` | `publication` | `terminology` |
+  | `govstack:spec` | `normative` | `specification-framework` |
+  | `govstack:spec:cfr` | `normative` | `cross-functional-requirements` |
+  | `govstack:spec:bb:<name>` | `normative` | `building-block` |
+  | any other `govstack:spec:<...>` | `normative` | none |
 
-  Keep this table in one place in the code, so that a new namespace is one entry. Where a file of this folder says "spec profile", it means every publication whose rules include the extension `specification`; "outside the spec profile" means every other.
+  Keep this table in one place in the code, so that a new namespace is one entry. Where a file of this folder says "spec profile", it means every publication that follows the extension `normative`; "outside the spec profile" means every other.
+- profiles#req-23: in a rule with `options`, apply the option for the type of the publication, and no other. Take its level from the rule it belongs to. A type is not declared: the `urn` gives it.
 - profiles#req-19: apply also every extension that an applied extension `requires`.
 - profiles#req-20: run a check only if a rule of the publication names it in its `test`. Take the severity of a failure from that rule: an error if its `level` is `REQUIRED`, its `status` is `PUBLISHED` and its extension, if it is in one, is `PUBLISHED`; a warning otherwise. Do not apply a rule that is `WITHDRAWN` or `DEPRECATED`, or that is in such an extension. If two rules name a check, a `REQUIRED` one applies. With `--strict`, treat every rule as published. Where a requirement of this folder says "fail" or "warn", it describes the level the rule has now, and the rule applies if they disagree.
 - profiles#req-21: report every rule that no implemented check verifies as not checked, and say whether a person has to judge it (`AUDITABLE`) or the check is not implemented. Never report it as passed.
@@ -39,9 +40,8 @@ A ruleset is the set of rules a publication follows: requirements of the Specifi
 ## Publications that state no requirements
 
 - ~~profiles#req-8~~: `DEPRECATED`. See req-18.
-- profiles#req-9: in a guide, fail if a page has a `requirements` key in its front matter.
-
-- profiles#req-10: in a reference architecture, fail if a page has a `requirements` key in its front matter.
+- profiles#req-9: outside the spec profile, fail if a page has a `requirements` key in its front matter.
+- ~~profiles#req-10~~: `DEPRECATED`. See req-9.
 - profiles#req-11: in a reference architecture, warn if a sentence in a page uses `SHALL`, `MUST`, `REQUIRED` or `SHALL NOT` in
   capitals. A reference architecture is informative and states no requirements.
 

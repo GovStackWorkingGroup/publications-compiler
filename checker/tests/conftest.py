@@ -99,13 +99,11 @@ GUIDE = COMMON | {
     "chapters/last.md": "# Last\n",
 }
 
-# The Specification Framework: a specification that explains its modules in chapters.
+# The Specification Framework: a specification like any other, checked with its own extension.
 FRAMEWORK = SPEC | {
     "metadata.yml": METADATA.replace("spec:bb:wallet", "spec").replace(
         "/bb/wallet/", "/specification-framework/"
     ),
-    "toc.yml": TOC.replace("  modules:", "  chapters: [rules.md]\n  modules:"),
-    "chapters/rules.md": "# Rules\n",
 }
 
 

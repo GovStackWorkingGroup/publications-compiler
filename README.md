@@ -11,11 +11,11 @@ The rules the compiler applies are set in other publications, and first of all i
 | Source | Sets |
 |---|---|
 | Specification Framework, `modules/` | The rules every publication follows, as requirements: which checks apply to which type of publication, and how severe a failure is |
-| Specification Framework, chapter *Compiling Publications* | Repository layout, `metadata.yml`, `authors.yml`, `toc.yml`, rulesets, requirement identifier checks, release, outputs |
+| Specification Framework, *Technical Overview* and the core | Repository layout, `metadata.yml`, `authors.yml`, `toc.yml`, rulesets, requirement identifier checks, release, outputs |
 | GovStack Process, chapter *GovStack Namespaces* | Identifier syntax, publication namespaces, retired namespaces, person identifiers |
 | GovStack Process, chapter *GovStack Index* | Records files, release and person records |
-| Specification Framework, *Structure of Specifications*, *Requirements* and *Functionalities and Extensions* | Modules (the core and extensions), functionality files, classifiers, interaction types and verification, options, capabilities (spec profile) |
-| Specification Framework, *Versioning and Change Documentation* | Release types of changes to requirements, options, functionalities and extensions (spec profile) |
+| Specification Framework, extension *Normative* | Modules (the core and extensions), functionality files, classifiers, interaction types and verification, options, capabilities (spec profile) |
+| Specification Framework, *Versions and Changes* | Release types of changes to requirements, options, functionalities and extensions (spec profile) |
 | Specification Framework, ARCH-ADR-5, ARCH-ADR-6, ARCH-ADR-7, ARCH-ADR-8 and ARCH-TDR-1 (adopted), ARCH-ADR-9 (open, not adopted for now) | Requirement status and numbering, options, the core and extensions, verification by `observability` and the optional `interaction`, capabilities. Conditional requirements are not supported. The checks that follow them name them |
 | Crafting GovStack Terminologies, *Structure of a Term entry* | Term entries (terminology profile) |
 

@@ -1,10 +1,12 @@
-"""The namespaces of *GovStack Namespaces*, with their extensions and publication paths.
+"""The namespaces of *GovStack Namespaces*, with their rules and publication paths.
 
 This is the one place that lists them (profiles#req-18, metadata_parser#req-33). A new namespace is
 one entry.
 """
 
 from dataclasses import dataclass
+
+from .ruleset import NORMATIVE, PUBLICATION
 
 
 @dataclass(frozen=True)
@@ -26,19 +28,20 @@ NAMESPACES = (
     Namespace("govstack:terminology", "/terminologies/"),
 )
 
-# The extension of the Specification Framework for each `urn` (profiles#req-18). The first match
+# The extension of the Specification Framework for each `urn`, and the option for its type of
+# publication, which is None when no option is made for it (profiles#req-18). The first match
 # applies. A prefix that ends in ":" matches everything below it, and one that ends in "<name>" one
 # name. A `urn` below `govstack:spec:` that is no known type follows what specifications share.
 EXTENSIONS = {
-    "govstack:process": "process",
-    "govstack:ra:<name>": "ra",
-    "govstack:spec": "specification-framework",
-    "govstack:spec:cfr": "cross-functional-requirements",
-    "govstack:spec:bb:<name>": "building-block",
-    "govstack:spec:": "specification",
-    "govstack:guide:<name>": "guides",
-    "govstack:terminology": "terminologies",
-    "govstack:terminology:": "terminologies",
+    "govstack:process": (PUBLICATION, "process"),
+    "govstack:ra:<name>": (PUBLICATION, "reference-architecture"),
+    "govstack:spec": (NORMATIVE, "specification-framework"),
+    "govstack:spec:cfr": (NORMATIVE, "cross-functional-requirements"),
+    "govstack:spec:bb:<name>": (NORMATIVE, "building-block"),
+    "govstack:spec:": (NORMATIVE, None),
+    "govstack:guide:<name>": (PUBLICATION, "guide"),
+    "govstack:terminology": (PUBLICATION, "terminology"),
+    "govstack:terminology:": (PUBLICATION, "terminology"),
 }
 
 # Retired namespaces and their replacements (metadata_parser#req-8).
@@ -68,8 +71,9 @@ def publication_path(urn: str) -> str | None:
     return namespace.path.replace("<name>", urn.rsplit(":", 1)[-1]) if namespace else None
 
 
-def extension_of(urn: str) -> str | None:
-    for pattern, extension in EXTENSIONS.items():
+def type_of(urn: str) -> tuple[str | None, str | None]:
+    """The extension a publication follows, and the option for its type."""
+    for pattern, rules in EXTENSIONS.items():
         if pattern.endswith("<name>"):
             matched = _matches(urn, pattern.removesuffix("<name>"))
         elif pattern.endswith(":"):
@@ -77,8 +81,8 @@ def extension_of(urn: str) -> str | None:
         else:
             matched = urn == pattern
         if matched:
-            return extension
-    return None
+            return rules
+    return None, None
 
 
 def replacement_of(urn: str) -> str | None:

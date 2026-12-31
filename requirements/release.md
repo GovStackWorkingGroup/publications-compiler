@@ -2,7 +2,7 @@
 
 What the compiler does when a version is released: it confirms the release, checks the
 publication, renders the book and opens a pull request to the GovStack Index. The process is
-set in the Specification Framework, chapter *Compiling Publications*, sections *Releasing a version* and
+set in the Specification Framework, *Repository and Compilation*, *Releasing a version* and
 *Outputs*. Records are set in chapter *GovStack Index*.
 
 ## Confirming the release
@@ -57,11 +57,11 @@ Before any check, on the `release` event.
 
 ## Open
 
-- [ ] *Compiling Publications* step 3 says "a member of the Technical Committee publishes a GitHub
+- [ ] *Repository and Compilation*, *Compilation and Release* step 3 says "a member of the Technical Committee publishes a GitHub
   Release", and the tag rule says only the Editorial Committee can create `v*` tags. Which one?
 - [ ] The token that opens the records pull request. A GitHub App installed on the organisation
   is the usual answer. A reusable workflow does not get the secrets of `publications-compiler`.
   It only gets the caller's secrets, see `workflow.md`.
-- [ ] *Compiling Publications* says the records pull request carries only the release record and
+- [ ] *Repository and Compilation*, *Compilation and Release* says the records pull request carries only the release record and
   person records. `publications.yml` is regenerated from the records by another tool. Confirm that
   the compiler never edits it.

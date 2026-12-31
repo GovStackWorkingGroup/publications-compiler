@@ -2,7 +2,7 @@
 
 Reads `authors.yml`, which lists the people credited in the version being compiled. On release, it
 turns those people into person records for the GovStack Index. The format is set in the
-the Specification Framework, chapter *Compiling Publications*, section *authors.yml*. Person identifiers are
+the Specification Framework, *Metadata and Authors*, *Authors*. Person identifiers are
 set in *GovStack Namespaces*, *Person identifiers*. Person records are set in *GovStack Index*,
 *Persons*.
 
@@ -52,7 +52,7 @@ On release only, and only if every check passed.
 
 ## Open
 
-- [ ] *Compiling Publications* says `authors.yml` credits "this version". `bb-template` says "the
+- [ ] The framework (*Metadata and Authors*, *Authors*) says `authors.yml` credits "this version". `bb-template` says "the
   major version's authors". Which one?
 - [ ] The Specification Framework's chapter files carry `authors:` in their front matter. Are
   those credited too, or only `authors.yml`?

@@ -2,7 +2,7 @@
 
 Reads the modules of a specification (spec profile): its core, which every conformant software solution meets, and its extensions, which a software solution may claim in addition to the core. Each module is a folder under `modules/`, with an `introduction.md` and a `functionalities/` folder that holds its functionality files.
 
-The rules are set in the Specification Framework, *Functionalities and Extensions* (`chapters/functionalities_and_extensions.md`) and *Structure of Specifications*, *Modules*. They follow ARCH-ADR-7, which the Architecture Working Group adopted. This file replaces `conformance_profile_parser.md`, written for an earlier draft of ARCH-ADR-7.
+The rules are set in the Specification Framework, *Modules and Functionalities*. They follow ARCH-ADR-7, which the Architecture Working Group adopted. This file replaces `conformance_profile_parser.md`, written for an earlier draft of ARCH-ADR-7.
 
 ```text
 modules/
@@ -32,7 +32,7 @@ requires: [] # ids of other extensions this one depends on
 ---
 ```
 
-The core has no id and no status. An extension's `status` follows the lifecycle of a requirement (ARCH-ADR-5), applied to the extension as a whole: only a `PUBLISHED` extension can be claimed (*Functionalities and Extensions*, *Status of an extension*).
+The core has no id and no status. An extension's `status` follows the lifecycle of a requirement (ARCH-ADR-5), applied to the extension as a whole: only a `PUBLISHED` extension can be claimed (*Modules and Functionalities*, *Status of an extension*).
 
 A functionality file states its module twice: by the folder it sits in, and by its `conformance` and `extension` fields (`requirements_parser#req-67` to `req-69`). The two must agree (req-14 and req-15).
 

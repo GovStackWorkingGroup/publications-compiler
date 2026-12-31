@@ -12,7 +12,7 @@ from pathlib import Path
 from .yamlio import YList, YMap, load
 
 FRAMEWORK = Path(__file__).parent / "framework"
-CORE = "core"
+CORE, PUBLICATION, NORMATIVE = "core", "publication", "normative"
 ERROR, WARNING = "error", "warning"
 RETIRED = ("WITHDRAWN", "DEPRECATED")
 
@@ -27,6 +27,7 @@ class Rule:
     observability: str
     statement: str
     checks: tuple[str, ...]
+    option: str | None = None  # the type of publication it is for, if it is an option
 
     @property
     def name(self) -> str:
@@ -55,18 +56,27 @@ def _front_matter(path: Path) -> YMap:
 
 
 def _rules(path: Path, module: str) -> Iterator[Rule]:
-    for item in _front_matter(path)["requirements"]:
+    def rule(item: YMap, level: str, option: str | None = None) -> Rule:
         checks = item.get("test")
-        yield Rule(
+        return Rule(
             module,
             path.stem,
             item.get("id"),
             item["status"],
-            item["level"],
+            level,
             item["observability"],
             item["statement"],
             tuple(checks) if isinstance(checks, YList) else (),
+            option,
         )
+
+    for item in _front_matter(path)["requirements"]:
+        # A choice is met by meeting the option for the type of publication, at the level of the
+        # choice.
+        if "options" in item:
+            yield from (rule(option, item["level"], option["key"]) for option in item["options"])
+        else:
+            yield rule(item, item["level"])
 
 
 @cache
@@ -88,9 +98,12 @@ def modules() -> dict[str, Module]:
 
 
 class Ruleset:
-    """The core, the extension of a publication, and every extension that one requires."""
+    """The core, the extension of a publication with the option for its type, and every extension
+    that one requires."""
 
-    def __init__(self, extension: str | None = None, strict: bool = False):
+    def __init__(
+        self, extension: str | None = None, option: str | None = None, strict: bool = False
+    ):
         self.strict = strict
         self.modules = [CORE]
         waiting = [extension] if extension else []
@@ -103,7 +116,9 @@ class Ruleset:
             rule
             for name in self.modules
             for rule in modules()[name].rules
-            if rule.status not in RETIRED and modules()[name].status not in RETIRED
+            if rule.status not in RETIRED
+            and modules()[name].status not in RETIRED
+            and rule.option in (None, option)
         ]
         self._by_check: dict[str, Rule] = {}
         for rule in self.rules:
