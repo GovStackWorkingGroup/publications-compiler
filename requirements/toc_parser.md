@@ -77,5 +77,4 @@ modules:
 ## Open
 
 - [ ] *Compiling Publications* writes `terminology.yml` and `references.md`. The Specification Framework writes `terminology.md` and `references.md`. `bb-template` writes `terminology.yml` and `references.yml`. Which forms does the compiler accept?
-- [ ] `bb-template/toc.yml` lists `purpose.md`, but *Structure of Specifications* does not have a `purpose.md` in `introduction/`.
 - [ ] *Compiling Publications* describes `toc.yml` with `chapters` and `requirements`. It needs the `modules` section and its subsections, now that ARCH-ADR-7 is adopted.

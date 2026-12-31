@@ -38,7 +38,7 @@ jobs:
   move the tag `vMAJOR` to it.
 - workflow#req-9: release a new major version for any change that turns a warning into an error,
   adds an error, or changes an output format (`requirements.json`, records in GovStack Records). Publications
-  then move to it on their own schedule.
+  then move to it on their own schedule. A new check can be released as a warning without a new major version.
 
 ## Running locally
 
@@ -51,6 +51,3 @@ jobs:
   to open the records pull request. Either the caller adds `secrets: inherit` and the
   organisation holds the secrets, or a GitHub App supplies them. The `compile.yml` in
   *Compiling Publications* and in `bb-template` changes in the first case.
-- [ ] workflow#req-9 means a new error reaches publications only when they move to the new major
-  version. *Compiling Publications* says moving `v1` "updates the compiler for every publication at
-  once". Decide which changes are allowed under the same major version.

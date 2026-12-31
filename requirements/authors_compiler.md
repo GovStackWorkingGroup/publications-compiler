@@ -54,6 +54,5 @@ On release only, and only if every check passed.
 
 - [ ] *Compiling Publications* says `authors.yml` credits "this version". `bb-template` says "the
   major version's authors". Which one?
-- [ ] req-18 accepts `Reviewer`, which the Specification Framework's `authors.yml` uses. *Compiling Publications*, section *authors.yml*, lists only `Author`, `Editor`, `Contributor`; the same change is proposed in `govstack-process`, branch `chore/terminology-format`. Close this item when it merges.
 - [ ] The Specification Framework's chapter files carry `authors:` in their front matter. Are
   those credited too, or only `authors.yml`?
