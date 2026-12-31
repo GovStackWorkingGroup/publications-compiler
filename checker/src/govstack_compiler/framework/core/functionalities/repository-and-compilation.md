@@ -12,8 +12,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication has `metadata.yml`, `authors.yml` and `toc.yml` at the root of its repository."
     documentation:
-    test:
-      - repository_layout#req-1
+    test: resources/tests/repository-and-compilation/required-files.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -21,8 +20,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication has the folders `ADR/`, `assets/`, `introduction/` and `resources/`."
     documentation: "A folder that holds only a `.keep` file counts as present and empty."
-    test:
-      - repository_layout#req-2
+    test: resources/tests/repository-and-compilation/required-folders.feature
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -30,8 +28,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication keeps no file at the root of its repository that is not in the repository layout."
     documentation:
-    test:
-      - repository_layout#req-8
+    test: resources/tests/repository-and-compilation/no-other-files-at-the-root.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -39,8 +36,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication keeps no folder at the root of its repository that is not in the repository layout."
     documentation: "Folders whose name starts with a full stop are not checked."
-    test:
-      - repository_layout#req-13
+    test: resources/tests/repository-and-compilation/no-other-folders-at-the-root.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -48,8 +44,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication names every file listed in `toc.yml` in `snake_case`, except functionality files."
     documentation: "Files that `toc.yml` does not list, such as those under `resources/` and `assets/`, can have any name."
-    test:
-      - repository_layout#req-10
+    test: resources/tests/repository-and-compilation/names-of-listed-files.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -57,8 +52,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication has a `toc.yml` with a `toc` key that holds a map of sections."
     documentation:
-    test:
-      - toc_parser#req-1
+    test: resources/tests/repository-and-compilation/table-of-contents-file.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -66,8 +60,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication lists only the sections of its type, in their order."
     documentation:
-    test:
-      - toc_parser#req-2
+    test: resources/tests/repository-and-compilation/sections-of-the-type.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -75,8 +68,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication lists at least one page under `introduction`."
     documentation:
-    test:
-      - toc_parser#req-17
+    test: resources/tests/repository-and-compilation/introduction-has-a-page.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -84,8 +76,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication lists at least one page in its body."
     documentation:
-    test:
-      - toc_parser#req-18
+    test: resources/tests/repository-and-compilation/body-has-a-page.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -93,9 +84,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication lists only files and folders that exist."
     documentation:
-    test:
-      - toc_parser#req-3
-      - toc_parser#req-13
+    test: resources/tests/repository-and-compilation/listed-pages-exist.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -103,8 +92,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication lists every page once."
     documentation:
-    test:
-      - toc_parser#req-20
+    test: resources/tests/repository-and-compilation/pages-listed-once.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -112,8 +100,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication lists only paths inside the folder of their section."
     documentation:
-    test:
-      - toc_parser#req-21
+    test: resources/tests/repository-and-compilation/paths-inside-their-section.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -121,9 +108,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication lists as pages only Markdown files, folders, and `terminology.yml` and `references.yml` under `introduction`."
     documentation:
-    test:
-      - toc_parser#req-15
-      - toc_parser#req-16
+    test: resources/tests/repository-and-compilation/formats-of-pages.feature
   - id:
     status: DRAFT
     level: RECOMMENDED
@@ -131,8 +116,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication lists every file of its `introduction/`, its body and `resources/`, one by one or by folder."
     documentation:
-    test:
-      - toc_parser#req-5
+    test: resources/tests/repository-and-compilation/every-file-is-listed.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -140,9 +124,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication groups pages into subsections only in its body, one level deep."
     documentation:
-    test:
-      - toc_parser#req-7
-      - toc_parser#req-8
+    test: resources/tests/repository-and-compilation/subsections-in-the-body.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -150,8 +132,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication gives every subsection a title and at least one page."
     documentation:
-    test:
-      - toc_parser#req-9
+    test: resources/tests/repository-and-compilation/subsections-have-a-title-and-a-page.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -159,8 +140,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication gives no two subsections of `chapters` the same title."
     documentation:
-    test:
-      - toc_parser#req-10
+    test: resources/tests/repository-and-compilation/titles-of-subsections.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -168,8 +148,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication names the Editorial Committee as the owner of `metadata.yml` in `.github/CODEOWNERS`."
     documentation:
-    test:
-      - repository_layout#req-6
+    test: resources/tests/repository-and-compilation/owner-of-the-metadata.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -177,8 +156,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication calls the GovStack compiler from `.github/workflows/compile.yml` on every pull request and on every published release."
     documentation:
-    test:
-      - repository_layout#req-7
+    test: resources/tests/repository-and-compilation/compile-workflow.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -186,8 +164,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication is released with a tag that names a version in `metadata.yml`."
     documentation:
-    test:
-      - metadata_parser#req-21
+    test: resources/tests/repository-and-compilation/release-tag.feature
   - id:
     status: DRAFT
     level: REQUIRED
@@ -195,8 +172,7 @@ requirements:
     mutability: EXTENSIBLE
     statement: "The publication is not obsolete in the GovStack Index when a version is released."
     documentation:
-    test:
-      - profiles#req-6
+    test: resources/tests/repository-and-compilation/not-obsolete.feature
 ---
 
 This page says what the repository of a publication contains, which of its files are rendered, and how the compiler checks and releases it.

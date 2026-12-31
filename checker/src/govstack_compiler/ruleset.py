@@ -9,10 +9,12 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from .checks import VERIFIES
 from .yamlio import YList, YMap, load
 
 FRAMEWORK = Path(__file__).parent / "framework"
 CORE, PUBLICATION, NORMATIVE = "core", "publication", "normative"
+TESTS = "resources/tests/"
 ERROR, WARNING = "error", "warning"
 RETIRED = ("WITHDRAWN", "DEPRECATED")
 
@@ -28,6 +30,7 @@ class Rule:
     statement: str
     checks: tuple[str, ...]
     option: str | None = None  # the type of publication it is for, if it is an option
+    test: str | None = None  # the path of its feature file, in the framework
 
     @property
     def name(self) -> str:
@@ -55,9 +58,17 @@ def _front_matter(path: Path) -> YMap:
     return data
 
 
+def _checks(test: object) -> tuple[str, ...]:
+    """The checks that verify a rule: those of its feature file, or a list of them in rules whose
+    tests are not written yet."""
+    if isinstance(test, str):
+        return VERIFIES.get(test.removeprefix(TESTS).removesuffix(".feature"), ())
+    return tuple(test) if isinstance(test, YList) else ()
+
+
 def _rules(path: Path, module: str) -> Iterator[Rule]:
     def rule(item: YMap, level: str, option: str | None = None) -> Rule:
-        checks = item.get("test")
+        test = item.get("test")
         return Rule(
             module,
             path.stem,
@@ -66,8 +77,9 @@ def _rules(path: Path, module: str) -> Iterator[Rule]:
             level,
             item["observability"],
             item["statement"],
-            tuple(checks) if isinstance(checks, YList) else (),
+            _checks(test),
             option,
+            test if isinstance(test, str) else None,
         )
 
     for item in _front_matter(path)["requirements"]:

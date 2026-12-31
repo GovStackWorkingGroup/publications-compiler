@@ -1,0 +1,19 @@
+---
+name: Example
+abstract: A publication the tests of the Specification Framework start from.
+url:
+repository: https://github.com/GovStackWorkingGroup/example
+urn: govstack:spec:bb:example
+owner_group: govstack:wg:example
+capabilities:
+  - id: example-capability
+    title: Example Capability
+    description: An outcome the Building Block makes possible.
+versions:
+  - version: 1.1.0
+    release_date: 2026-06
+    short_description: Adds a page.
+    latest: true
+  - version: 1.0.0
+    release_date: 2025-11-20
+    short_description:

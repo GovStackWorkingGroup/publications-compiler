@@ -1,0 +1,13 @@
+---
+toc:
+  introduction:
+    - overview.md
+    - terminology.yml
+    - references.yml
+  chapters:
+    - First steps:
+        - first_chapter.md
+    - last_chapter.md
+  resources:
+    - api/
+    - guide.md

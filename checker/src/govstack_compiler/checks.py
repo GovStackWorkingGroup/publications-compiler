@@ -109,3 +109,28 @@ CHECKS = frozenset(
         "tag_parser#req-29/listed",
     }
 )
+
+# The checks that verify each test of the Specification Framework, by the path of its feature file
+# below `resources/tests/`. A test that is not here is not implemented yet.
+VERIFIES = {
+    "repository-and-compilation/required-files": ("repository_layout#req-1",),
+    "repository-and-compilation/required-folders": ("repository_layout#req-2",),
+    "repository-and-compilation/no-other-files-at-the-root": ("repository_layout#req-8",),
+    "repository-and-compilation/no-other-folders-at-the-root": ("repository_layout#req-13",),
+    "repository-and-compilation/names-of-listed-files": ("repository_layout#req-10",),
+    "repository-and-compilation/table-of-contents-file": ("toc_parser#req-1",),
+    "repository-and-compilation/sections-of-the-type": ("toc_parser#req-2",),
+    "repository-and-compilation/introduction-has-a-page": ("toc_parser#req-17",),
+    "repository-and-compilation/body-has-a-page": ("toc_parser#req-18",),
+    "repository-and-compilation/listed-pages-exist": ("toc_parser#req-3", "toc_parser#req-13"),
+    "repository-and-compilation/pages-listed-once": ("toc_parser#req-20",),
+    "repository-and-compilation/paths-inside-their-section": ("toc_parser#req-21",),
+    "repository-and-compilation/formats-of-pages": ("toc_parser#req-15", "toc_parser#req-16"),
+    "repository-and-compilation/every-file-is-listed": ("toc_parser#req-5",),
+    "repository-and-compilation/subsections-in-the-body": ("toc_parser#req-7", "toc_parser#req-8"),
+    "repository-and-compilation/subsections-have-a-title-and-a-page": ("toc_parser#req-9",),
+    "repository-and-compilation/titles-of-subsections": ("toc_parser#req-10",),
+    "repository-and-compilation/owner-of-the-metadata": ("repository_layout#req-6",),
+    "repository-and-compilation/compile-workflow": ("repository_layout#req-7",),
+    "repository-and-compilation/release-tag": ("metadata_parser#req-21",),
+}

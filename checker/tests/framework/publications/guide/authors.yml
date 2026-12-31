@@ -1,0 +1,6 @@
+---
+authors:
+  - name: Example Author
+    roles: [Author]
+    urn: govstack:person:example-author
+    url:

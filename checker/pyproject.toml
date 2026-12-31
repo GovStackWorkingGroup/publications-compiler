@@ -10,7 +10,11 @@ dependencies = ["markdown-it-py>=4.0,<5", "ruamel.yaml>=0.18"]
 govstack-compiler = "govstack_compiler.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.12"]
+dev = [
+    "pytest>=8",
+    "pytest-bdd>=8",
+    "ruff>=0.12",
+]
 
 [build-system]
 requires = ["hatchling"]

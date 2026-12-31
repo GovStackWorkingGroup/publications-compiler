@@ -1,0 +1,8 @@
+name: Compile
+on:
+  pull_request:
+  release:
+    types: [published]
+jobs:
+  compile:
+    uses: GovStackWorkingGroup/publications-compiler/.github/workflows/compile.yml@v1

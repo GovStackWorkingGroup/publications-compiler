@@ -1,5 +1,7 @@
 """Small publications, valid until a test changes a file."""
 
+from pathlib import Path
+
 import pytest
 
 from govstack_compiler import runner
@@ -123,3 +125,11 @@ def compile(tmp_path):
         return ctx
 
     return run
+
+
+FEATURE = pytest.StashKey[Path]()
+
+
+def pytest_bdd_before_scenario(request, feature):
+    """Keep the feature file of the scenario, which tells its requirement."""
+    request.node.stash[FEATURE] = Path(feature.filename)
