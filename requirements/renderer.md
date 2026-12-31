@@ -1,6 +1,6 @@
 # Renderer
 
-Renders the book: a static website of one version of a publication. The outputs are set in the GovStack Process, chapter *Compiling Publications*, section *Outputs*.
+Renders the book: a static website of one version of a publication. The outputs are set in the Specification Framework, *Repository and Compilation*, *Outputs*.
 
 ## When it runs
 

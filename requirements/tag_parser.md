@@ -38,6 +38,8 @@ The checker parses and checks tags, and writes them to the bundle in a canonical
 - tag_parser#req-10: warn for a line of prose that contains `{%` and is not a tag, and suggest `raw` (req-11) if the text is meant literally.
 - tag_parser#req-11: `{% raw %}`, body required: pass the body to the bundle as literal text, without parsing tags in it. The body is still Markdown.
 
+- ~~tag_parser#req-31~~: `DEPRECATED`. The rules on tags are `DRAFT` in the Specification Framework until PROC-ADR-5 is accepted, so their failures are warnings (`profiles#req-20`).
+
 ## Hint
 
 A callout set apart from the text: a note, a tip, a caution.
@@ -91,7 +93,7 @@ External content. The book is an archive of one version, and content served from
 
 One operation of the publication's API, rendered from the OpenAPI file in place.
 
-- tag_parser#req-26: `{% openapi src="…" operation="…" %}`, body optional and ignored. `src` names an OpenAPI file under `resources/`. It is required, except in the spec profile, where it defaults to `/resources/api.yml` (Specification Framework, *Requirements*, *Interaction types*). `src` follows the path rules of `page_parser#req-16` to `req-18`. Name the operation either by `operation`, its `operationId`, or by `path` and `method`, as GitBook does. Fail if neither or both are given.
+- tag_parser#req-26: `{% openapi src="…" operation="…" %}`, body optional and ignored. `src` names an OpenAPI file under `resources/`. It is required, except in the spec profile, where it defaults to `/resources/api.yml` (Specification Framework, *Requirements*, *Interaction Types*). `src` follows the path rules of `page_parser#req-16` to `req-18`. Name the operation either by `operation`, its `operationId`, or by `path` and `method`, as GitBook does. Fail if neither or both are given.
 - tag_parser#req-27: fail if `src` is not a valid OpenAPI 3 file, or if it has no operation with that `operationId`, or with that `path` and `method`. Pass the operation's `operationId` to the bundle in every case, so that the renderer links it to the requirements whose `api_operation_id` names it (`requirements_parser#req-13`).
 
 ## Include
@@ -107,7 +109,7 @@ Text that several pages share, kept once.
 
 ## Open
 
-- [ ] The tags are proposed in the GovStack Process, chapter *Writing Pages*, with PROC-ADR-5. Cite it once the record is accepted.
+- [ ] The tags are proposed in the GovStack Process, chapter *Writing Pages*, with PROC-ADR-5. Once the record is accepted, the rules on tags are published in the Specification Framework, and the failures of those that are `REQUIRED` become errors.
 - [ ] Where included files live (req-28). Proposed in *Writing Pages*: next to the pages that include them, unlisted in `toc.yml` (req-29), so the layout does not change.
 - [ ] `{% abstract %}`: decided separately. Until then it falls under req-8.
 - [ ] Should the compiler offer a fix that rewrites GitBook's `<figure><img src=".gitbook/assets/…">` into an image under `assets/`? See `page_parser#req-20`.

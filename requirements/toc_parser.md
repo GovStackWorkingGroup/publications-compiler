@@ -1,6 +1,6 @@
 # TOC parser
 
-Reads `toc.yml` and produces the ordered list of pages to render. The format is set in the GovStack Process, chapter *Compiling Publications*, section *toc.yml*. The `modules` section of a specification is set in the Specification Framework, *Structure of Specifications*, *Modules* (ARCH-ADR-7).
+Reads `toc.yml` and produces the ordered list of pages to render. The format is set in the Specification Framework, *Repository and Compilation*, *Table of Contents*. The `modules` section of a specification is set in the Specification Framework, *Modules and Functionalities*, *Modules* (ARCH-ADR-7).
 
 - toc_parser#req-1: read `toc.yml` and fail if it has no `toc` key.
 - toc_parser#req-2: accept the keys `introduction`, a body section, and `resources`, in that order. The body section is `chapters`, or for a specification `modules`, or `requirements` in the legacy layout (`repository_layout#req-19`). Fail on any other key, or if more than one body section is present.
@@ -76,6 +76,4 @@ modules:
 
 ## Open
 
-- [ ] *Compiling Publications* writes `terminology.yml` and `references.md`. The Specification Framework writes `terminology.md` and `references.md`. `bb-template` writes `terminology.yml` and `references.yml`. Which forms does the compiler accept?
-- [ ] `bb-template/toc.yml` lists `purpose.md`, but *Structure of Specifications* does not have a `purpose.md` in `introduction/`.
-- [ ] *Compiling Publications* describes `toc.yml` with `chapters` and `requirements`. It needs the `modules` section and its subsections, now that ARCH-ADR-7 is adopted.
+- [ ] The framework (*Repository and Compilation*, *Table of Contents*) writes `terminology.yml` and `references.md`. The Specification Framework writes `terminology.md` and `references.md`. `bb-template` writes `terminology.yml` and `references.yml`. Which forms does the compiler accept?

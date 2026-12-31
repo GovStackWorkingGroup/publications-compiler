@@ -1,0 +1,94 @@
+---
+# People credited in version 1.0. A person with several roles is listed once.
+authors:
+  # Authors, in alphabetical order of last names
+  - name: Holger Angenent
+    roles: [Author]
+    urn:
+    url:
+  - name: Tobias Bahner
+    roles: [Author]
+    urn:
+    url:
+  - name: Hannes Linno
+    roles: [Author]
+    urn:
+    url:
+  - name: Nico Lück
+    roles: [Author, Editor]
+    urn:
+    url:
+  - name: Tumelo Joy Modisane
+    roles: [Author]
+    urn:
+    url:
+  - name: Marcel Wunderlich
+    roles: [Author]
+    urn:
+    url:
+  # Editors who are not authors
+  - name: Friederike Zelke
+    roles: [Editor]
+    urn:
+    url:
+  # Further contributors, in alphabetical order of last names
+  - name: Amelie Adelberger
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Dennis Bengs
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Ali González-García
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Hanaa Hammad
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Eneli Järve
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Neena Kaiser
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Giuseppe Lo Presti
+    roles: [Author]
+    urn:
+    url:
+  - name: Martin Mai
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Evelyn Meres Morales
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Max Mohr
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Felixie Rafalimanana
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Jacqueline Romio
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Kristo Vaher
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Kert Valbet
+    roles: [Contributor]
+    urn:
+    url:
+  - name: Jure Zakotnik
+    roles: [Contributor]
+    urn:
+    url:

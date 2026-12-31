@@ -1,0 +1,29 @@
+---
+toc:
+  introduction:
+    - purpose.md
+    - scope.md
+    - technical_overview.md
+    - terminology.yml
+    - references.md
+  modules:
+    - core:
+        - introduction.md
+        - functionalities/file-storage.md
+        - functionalities/metadata-and-search.md
+        - functionalities/access-control.md
+        - functionalities/file-sharing.md
+        - functionalities/integration-and-events.md
+        - functionalities/usage-reporting.md
+    - extensions/working-document-collaboration:
+        - introduction.md
+        - functionalities/collaborative-editing.md
+        - functionalities/collaboration-history.md
+    - extensions/records-management:
+        - introduction.md
+        - functionalities/records-capture.md
+        - functionalities/records-processes.md
+        - functionalities/classification-and-retention.md
+        - functionalities/archival-preservation.md
+        - functionalities/records-audit-trail.md
+        - functionalities/document-exchange.md

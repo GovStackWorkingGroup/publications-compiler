@@ -1,6 +1,6 @@
 # Terminology parser
 
-Reads `terminology.yml`, the term entries of a publication. The file format is set in Crafting GovStack Terminologies, *Structure of a Term entry*, *Machine-readable form*, and described for specifications in the Specification Framework, *Introductory Chapters*, *Terminology*. The GovStack Process, the Specification Framework and `bb-template` use it. What makes a term entry well formed is set in the rest of *Structure of a Term entry*. In the terminology profile every
+Reads `terminology.yml`, the term entries of a publication. The file format is set in Crafting GovStack Terminologies, *Structure of a Term entry*, *Machine-readable form*, and described for specifications in the Specification Framework, *Terms and References*, *Terms*. The GovStack Process, the Specification Framework and `bb-template` use it. What makes a term entry well formed is set in the rest of *Structure of a Term entry*. In the terminology profile every
 check below is an error unless it says warn. In other profiles every check is a warning.
 
 ```yaml

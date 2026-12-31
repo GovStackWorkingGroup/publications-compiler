@@ -1,9 +1,9 @@
 # Authors compiler
 
 Reads `authors.yml`, which lists the people credited in the version being compiled. On release, it
-turns those people into person records for GovStack Records. The format is set in the
-GovStack Process, chapter *Compiling Publications*, section *authors.yml*. Person identifiers are
-set in *GovStack Namespaces*, *Person identifiers*. Person records are set in *GovStack Records*,
+turns those people into person records for the GovStack Index. The format is set in the
+the Specification Framework, *Metadata and Authors*, *Authors*. Person identifiers are
+set in *GovStack Namespaces*, *Person identifiers*. Person records are set in *GovStack Index*,
 *Persons*.
 
 ## Parsing
@@ -23,15 +23,15 @@ set in *GovStack Namespaces*, *Person identifiers*. Person records are set in *G
 - authors_compiler#req-8: warn for every key in an entry other than `name`, `roles`, `urn` and
   `url`.
 
-## Checks against GovStack Records
+## Checks against the GovStack Index
 
 These checks need `records_client.md`. They are skipped with `--offline`.
 
-- authors_compiler#req-9: warn if an `<id>` is not in GovStack Records and another registered person
-  has the same `name`. The person may already have an identifier ("Check GovStack Records first").
-- authors_compiler#req-10: warn if an `<id>` is in GovStack Records with a different `name`. GovStack
-  Records takes the new name on release.
-- authors_compiler#req-11: fail if an `<id>` is in GovStack Records with `status: removed`. The
+- authors_compiler#req-9: warn if an `<id>` is not in the GovStack Index and another registered person
+  has the same `name`. The person may already have an identifier ("Check the GovStack Index first").
+- authors_compiler#req-10: warn if an `<id>` is in the GovStack Index with a different `name`. The GovStack
+  Index takes the new name on release.
+- authors_compiler#req-11: fail if an `<id>` is in the GovStack Index with `status: removed`. The
   compiler does not write a removed record again.
 
 ## Person records
@@ -52,8 +52,7 @@ On release only, and only if every check passed.
 
 ## Open
 
-- [ ] *Compiling Publications* says `authors.yml` credits "this version". `bb-template` says "the
+- [ ] The framework (*Metadata and Authors*, *Authors*) says `authors.yml` credits "this version". `bb-template` says "the
   major version's authors". Which one?
-- [ ] req-18 accepts `Reviewer`, which the Specification Framework's `authors.yml` uses. *Compiling Publications*, section *authors.yml*, lists only `Author`, `Editor`, `Contributor`; the same change is proposed in `govstack-process`, branch `chore/terminology-format`. Close this item when it merges.
 - [ ] The Specification Framework's chapter files carry `authors:` in their front matter. Are
   those credited too, or only `authors.yml`?
