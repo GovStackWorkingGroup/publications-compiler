@@ -1,0 +1,28 @@
+[project]
+name = "govstack-compiler"
+version = "1.0.0"
+description = "Checks a GovStack publication repository"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["markdown-it-py>=4.0,<5", "ruamel.yaml>=0.18"]
+
+[project.scripts]
+govstack-compiler = "govstack_compiler.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["tests/fixtures"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

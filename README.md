@@ -2,6 +2,8 @@
 
 This repository is a compiler tool that takes a GovStack repository as input and checks and compiles it.
 
+The compiler is in [`checker/`](checker/README.md), which says how to run it. It checks publications; it does not render them yet. Publications call it through [`.github/workflows/compile.yml`](.github/workflows/compile.yml).
+
 How and in what order the compiler is built (decisions, architecture, milestones, work plan and pilots) is tracked in the roadmap repository, [GovStackWorkingGroup/govstack-roadmap](https://github.com/GovStackWorkingGroup/govstack-roadmap/tree/main/projects/publications-compiler), not here.
 
 The rules the compiler implements are set in other publications. This folder states what the compiler does to implement them. Each requirement cites its source.

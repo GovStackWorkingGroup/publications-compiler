@@ -1,0 +1,44 @@
+# The reusable workflow every publication calls (requirements/workflow.md).
+#
+# This version checks a publication. On a release it checks too, and says that nothing was
+# rendered, recorded or published.
+name: Compile
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the publication
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: publication
+          fetch-depth: 0
+          persist-credentials: false
+      # `job.workflow_*` name this workflow, not the caller's, so that the tag a publication calls
+      # pins both the workflow and the compiler (workflow#req-4).
+      - name: Check out the compiler
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: compiler
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Check the publication
+        env:
+          EVENT: ${{ github.event_name == 'release' && 'release' || 'pull_request' }}
+          TAG: ${{ github.event.release.tag_name }}
+          PAGES_DOMAIN: ${{ vars.PAGES_DOMAIN }}
+        run: |
+          uv run --project compiler/checker --locked --no-dev \
+            govstack-compiler publication --event "$EVENT" --tag "$TAG"

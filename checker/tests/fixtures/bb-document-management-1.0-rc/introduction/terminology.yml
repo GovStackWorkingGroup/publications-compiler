@@ -1,0 +1,360 @@
+# Terminology of the Document Management Building Block.
+#
+# Format: GovStack Terminologies (govstack:terminology), Structure of a Term entry,
+# Machine-readable form, as adopted by the Specification Framework (govstack:spec).
+# Fields: term, definition, urn (empty until term identifiers are defined), and optionally
+# abbreviation, origin (adopted, adapted, govstack), source, notes and related.
+# Terms are written exactly as the specification uses them, including capital letters.
+
+terms:
+
+  - term: document management system
+    abbreviation: DMS
+    definition: >-
+      software that implements the Document Management Building Block
+    urn:
+    notes:
+      - >-
+        In every requirement, "the DMS" is the Building Block software that is assessed for
+        conformance.
+
+  - term: Document
+    definition: >-
+      unit of recorded information held in the DMS as structured metadata with zero, one or
+      more Files attached
+    urn:
+    notes:
+      - >-
+        A Document can consist of metadata fields alone.
+      - >-
+        Only the capitalised term has this meaning. The File Management core manages Files and
+        Containers; Documents enter with the Records Management extension. In lowercase,
+        "document" has its everyday sense and includes a File.
+    related: [File]
+
+  - term: File
+    definition: >-
+      digital object stored as one unit, made of content and metadata
+    urn:
+    notes:
+      - >-
+        Examples are a PDF and an office file.
+
+  - term: Static File
+    definition: >-
+      File outside any regulated process and not edited collaboratively, which is stored,
+      retrieved and replaced as a whole
+    urn:
+    notes:
+      - >-
+        A Static File can be opened for co-editing without making a copy. It then becomes a
+        Working Document under the same identifier.
+    related: [Working Document]
+
+  - term: Working Document
+    definition: >-
+      Document still being created or revised, editable by several users at once without a
+      mandatory process
+    urn:
+    notes:
+      - >-
+        A Working Document is not an official source of truth.
+      - >-
+        A Working Document is either created as one or is a Static File opened for co-editing,
+        without a copy.
+    related: [Static File]
+
+  - term: Records Document
+    definition: >-
+      Document created, received or maintained as evidence of an activity, decision or
+      transaction, in pursuit of legal obligations or in the transaction of business
+    urn:
+    origin: adapted
+    source: ISO 15489-1:2016, 3.14
+    notes:
+      - >-
+        Adapted from the definition of "records" by naming the Document as the thing created,
+        received or maintained, and by saying what it is evidence of.
+      - >-
+        It is created and changed only along a predefined process, and each Version captured
+        during that process is part of its evidence.
+      - >-
+        After finalization the content of a Version is never altered; later changes are added as
+        new, traceable Versions through an amendment process.
+      - >-
+        "record" is used in the sense of ISO 15489-1, not of ISO 9001 (where records are
+        retained information that no longer changes).
+
+  - term: in process
+    definition: >-
+      state of a Records Document while its records process runs
+    urn:
+    notes:
+      - >-
+        Only the editors assigned to the current step may change a Records Document in process.
+    related: [records process, finalized]
+
+  - term: finalized
+    definition: >-
+      state of a Records Document whose records process is complete and whose Versions are fixed
+    urn:
+    notes:
+      - >-
+        A Records Document can also be declared finalized directly, without a records process.
+      - >-
+        Only an amendment process can add a new Version to a finalized Records Document.
+    related: [in process, amendment process]
+
+  - term: declaration
+    definition: >-
+      act that turns a Static File or a Working Document into a Records Document, either in
+      process or directly finalized
+    urn:
+
+  - term: records process
+    definition: >-
+      predefined set of steps a Records Document passes through, in series, in parallel or both
+    urn:
+    notes:
+      - >-
+        Each step has an action (edit, review, approve or sign) and an assignee (a user, a
+        group or a role).
+    related: [process step]
+
+  - term: process step
+    definition: >-
+      part of a records process that stays current until its assignee completes, approves or
+      rejects it
+    urn:
+    related: [records process]
+
+  - term: finalization
+    definition: >-
+      completion of a records process, which moves the Records Document from in process to
+      finalized
+    urn:
+
+  - term: amendment process
+    definition: >-
+      predefined records process that adds a new Version to a finalized Records Document while
+      keeping earlier Versions unchanged and retrievable
+    urn:
+
+  - term: document type
+    definition: >-
+      configured kind of Document with its own typed metadata fields, mandatory fields and
+      default records process
+    urn:
+    notes:
+      - >-
+        An example is "construction permit decision".
+
+  - term: Container
+    definition: >-
+      grouping of Documents and Files through which they are organised and permissions are
+      inherited
+    urn:
+    notes:
+      - >-
+        Examples are a folder, a team space and a case file. Not to be confused with a software
+        container.
+
+  - term: Version
+    definition: >-
+      stored state of the content of a Document or File
+    urn:
+    notes:
+      - >-
+        Replacing content creates a new Version under the same identifier.
+
+  - term: system metadata
+    definition: >-
+      metadata the DMS maintains itself, such as identifier, size, media type and timestamps
+    urn:
+
+  - term: custom metadata
+    definition: >-
+      metadata a user or service application attaches, such as an application number or a
+      document category
+    urn:
+
+  - term: Share
+    definition: >-
+      grant of access to a Document, File or Container for a user, a group or the holder of a
+      link, with a role and an optional expiry
+    urn:
+
+  - term: item
+    definition: >-
+      File or Container
+    urn:
+
+  - term: caller
+    definition: >-
+      principal that calls the Service API under its own identity
+    urn:
+    notes:
+      - >-
+        A caller is a user, a service application or an automated agent.
+
+  - term: user
+    definition: >-
+      person with an account that the DMS knows
+    urn:
+    origin: adapted
+    source: GovStack Common Terminology 2.2, User
+    notes:
+      - >-
+        Narrowed from "individual accessing a specific application or set of services" to a
+        person with an account, to tell a user apart from a recipient.
+    related: [recipient]
+
+  - term: recipient
+    definition: >-
+      person who holds a link to a File or Container and needs no account to use it
+    urn:
+    related: [user]
+
+  - term: manager
+    definition: >-
+      user who administers a Container for the organisational unit or group it is assigned to
+    urn:
+    notes:
+      - >-
+        A manager grants and revokes permissions on the Container and restores, protects and
+        purges its contents.
+
+  - term: share permission
+    definition: >-
+      permission to grant and revoke permissions on an item and to create Shares for it
+    urn:
+
+  - term: expiry period
+    definition: >-
+      period configured for a Container, counted from the creation of a File, after which the
+      DMS deletes the File automatically
+    urn:
+    notes:
+      - >-
+        It serves data minimisation. It is not the retention period of a retention schedule,
+        which says how long a Records Document must be kept.
+    related: [retention schedule]
+
+  - term: classification scheme
+    definition: >-
+      hierarchy of record classes that sets retention, access rules and the default records
+      process for the Records Documents in each class
+    urn:
+    notes:
+      - >-
+        Also called a file plan.
+
+  - term: records aggregation
+    definition: >-
+      group of Records Documents managed as one unit, such as a case file, whose closure can
+      start a retention period
+    urn:
+
+  - term: retention schedule
+    definition: >-
+      rule attached to a record class that sets the retention period, its trigger event and the
+      disposition action
+    urn:
+
+  - term: legal hold
+    definition: >-
+      suspension of disposition for specified Records Documents, for example during litigation
+    urn:
+
+  - term: disposition
+    definition: >-
+      action on a Records Document at the end of its retention period, which is destruction,
+      transfer to an archive, or review
+    urn:
+
+  - term: organisational archive
+    definition: >-
+      area of the DMS with restricted access that holds finalized Records Documents no longer in
+      active use, before their transfer to a central government archive
+    urn:
+
+  - term: transfer package
+    definition: >-
+      package of Records Documents with their metadata, process history and activity trail,
+      produced for transfer to an archive
+    urn:
+    origin: adapted
+    source: ISO 14721:2012, Submission Information Package
+    notes:
+      - >-
+        Adapted from the Submission Information Package by naming what the package holds in this
+        Building Block.
+
+  - term: automated agent
+    definition: >-
+      software that calls the DMS on behalf of a person and with that person's permissions
+    urn:
+    notes:
+      - >-
+        An example is an AI assistant.
+
+  - term: data subject
+    definition: >-
+      living person whom personal data in a Document is about
+    urn:
+    origin: adapted
+    source: GovStack Common Terminology 2.1, Individual (Data Subject)
+    notes:
+      - >-
+        Adapted by naming the Document as the place where the personal data is, and by leaving
+        out the person's agreement to its use, which the Consent Building Block covers.
+      - >-
+        A data subject is not necessarily the uploader or owner of the Document.
+
+  - term: service application
+    definition: >-
+      front end or back end of a government service that uses the DMS through its API
+    urn:
+    notes:
+      - >-
+        An example is a construction permit portal.
+
+  - term: module
+    definition: >-
+      core, or one extension, of this specification
+    urn:
+    origin: adapted
+    source: govstack:spec
+    notes:
+      - >-
+        Adapted by limiting it to this specification, which has three modules: the File
+        Management core and two extensions, Working Document Collaboration and Records
+        Management.
+    related: [core, extension]
+
+  - term: core
+    definition: >-
+      module every conformant software solution meets
+    urn:
+    origin: adapted
+    source: govstack:spec
+    notes:
+      - >-
+        Adapted by naming the module instead of its functionalities. In this specification the
+        core is File Management.
+    related: [module, extension]
+
+  - term: extension
+    definition: >-
+      module a software solution may claim in addition to the core
+    urn:
+    origin: adapted
+    source: govstack:spec
+    notes:
+      - >-
+        Adapted by naming the module instead of its functionalities. In this specification the
+        extensions are Working Document Collaboration and Records Management.
+      - >-
+        A software solution that claims an extension meets every REQUIRED requirement of it. An
+        extension does not repeat the core.
+    related: [module, core]

@@ -1,0 +1,86 @@
+"""The namespaces of *GovStack Namespaces*, with their profiles and publication paths.
+
+This is the one place that lists them (profiles#req-3, metadata_parser#req-33). A new namespace is
+one entry.
+"""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Namespace:
+    prefix: str  # ends in ":" when it matches exactly one more segment
+    path: str
+    type_names: tuple[str, ...] = ()  # what a `name` must not end with (metadata_parser#req-4)
+
+
+NAMESPACES = (
+    Namespace("govstack:process", "/process/"),
+    Namespace("govstack:ra:", "/ra/<name>/", ("Reference Architecture",)),
+    Namespace("govstack:spec", "/specification-framework/"),
+    Namespace("govstack:spec:cfr", "/cfr/"),
+    Namespace(
+        "govstack:spec:bb:", "/bb/<name>/", ("Building Block Specification", "Building Block")
+    ),
+    Namespace("govstack:guide:", "/guide/<name>/", ("Guide",)),
+    Namespace("govstack:terminology", "/terminologies/"),
+)
+
+# Profiles by `urn` (profiles#req-1). A prefix that ends in ":" matches everything below it, except
+# for `ra` and `guide`, which take one name.
+PROFILES = {
+    "govstack:process": "process",
+    "govstack:ra:<name>": "ra",
+    "govstack:spec": "spec",
+    "govstack:spec:": "spec",
+    "govstack:guide:<name>": "guide",
+    "govstack:terminology": "terminology",
+    "govstack:terminology:": "terminology",
+}
+
+# Retired namespaces and their replacements (metadata_parser#req-8).
+RETIRED = {
+    "govstack:core:": "`govstack:spec`, `govstack:process` or `govstack:terminology`",
+    "govstack:specs:": "`govstack:spec:`",
+    "govstack:bb:": "`govstack:spec:bb:`",
+    "govstack:meta": "`govstack:process`",
+    "govstack:spec:process": "`govstack:process`",
+    "govstack:arch:": "`govstack:ra:`",
+}
+
+
+def _matches(urn: str, prefix: str) -> bool:
+    if prefix.endswith(":"):
+        name = urn.removeprefix(prefix)
+        return name != urn and name != "" and ":" not in name
+    return urn == prefix
+
+
+def namespace_of(urn: str) -> Namespace | None:
+    return next((n for n in NAMESPACES if _matches(urn, n.prefix)), None)
+
+
+def publication_path(urn: str) -> str | None:
+    namespace = namespace_of(urn)
+    return namespace.path.replace("<name>", urn.rsplit(":", 1)[-1]) if namespace else None
+
+
+def profile_of(urn: str) -> str | None:
+    for pattern, profile in PROFILES.items():
+        if pattern.endswith("<name>"):
+            matched = _matches(urn, pattern.removesuffix("<name>"))
+        elif pattern.endswith(":"):
+            matched = urn.startswith(pattern) and urn != pattern
+        else:
+            matched = urn == pattern
+        if matched:
+            return profile
+    return None
+
+
+def replacement_of(urn: str) -> str | None:
+    """The replacement of the retired namespace `urn` is in, or None if it is not in one."""
+    for prefix, replacement in RETIRED.items():
+        if urn == prefix or (prefix.endswith(":") and urn.startswith(prefix)):
+            return replacement
+    return None
