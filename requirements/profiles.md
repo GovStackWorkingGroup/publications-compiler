@@ -27,13 +27,13 @@ A ruleset is the set of rules a publication follows: requirements of the Specifi
 - profiles#req-2: fail if the Specification Framework has no extension for the `urn`. Check the publication against the core only.
 - ~~profiles#req-3~~: `DEPRECATED`. See req-18.
 
-## Checks against GovStack Records
+## Checks against the GovStack Index
 
 - profiles#req-4: fail if `records_client.md` finds no proposal record with `decision: approved`
   for the `urn`.
-- profiles#req-5: fail if `owner_group` is not a Working Group or team in GovStack Records. Warn if its
+- profiles#req-5: fail if `owner_group` is not a Working Group or team in the GovStack Index. Warn if its
   `status` is `inactive`.
-- profiles#req-6: on release, fail if GovStack Records has an obsoletion record for the `urn`.
+- profiles#req-6: on release, fail if the GovStack Index has an obsoletion record for the `urn`.
 - profiles#req-7: skip req-4 to req-6 with `--offline`, and report them as skipped.
 
 ## Publications that state no requirements
@@ -59,8 +59,8 @@ A ruleset is the set of rules a publication follows: requirements of the Specifi
 
 ## Open
 
-- [ ] Check 3 needs proposal records, and GovStack Records has none yet. Until they are backfilled
-  (*GovStack Records*, *Open*), every publication fails check 3. Should check 3 be a warning
+- [ ] Check 3 needs proposal records, and the GovStack Index has none yet. Until they are backfilled
+  (*GovStack Index*, *Open*), every publication fails check 3. Should check 3 be a warning
   until the backfill is done?
 - [ ] req-11 (ra) and req-9 (guide) look for requirements by keyword. Is a keyword check wanted,
   or only the front matter check?

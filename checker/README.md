@@ -24,7 +24,7 @@ It exits with 0 when no check failed, 1 when at least one error was found, and 2
 
 Every rule of the Specification Framework is still a draft, so every failure is a warning. They become errors when the framework publishes them.
 
-It checks the layout, `metadata.yml`, `authors.yml`, `toc.yml` and the pages of any publication. It does not check functionalities, requirements, term entries or anything that needs GovStack Records, and lists those checks as skipped. It does not render.
+It checks the layout, `metadata.yml`, `authors.yml`, `toc.yml` and the pages of any publication. It does not check functionalities, requirements, term entries or anything that needs the GovStack Index, and lists those checks as skipped. It does not render.
 
 ## Develop
 

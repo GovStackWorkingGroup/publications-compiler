@@ -28,7 +28,7 @@ jobs:
   `@v1` pins both the workflow and the code.
 - workflow#req-5: on `pull_request`, ask for read permissions only.
 - workflow#req-6: on `release`, ask for the permissions needed to deploy the book and to comment
-  on the release, and use the records credentials only in the step that opens GovStack Records pull
+  on the release, and use the records credentials only in the step that opens GovStack Index pull
   request.
 - workflow#req-7: fail the job when the compiler exits with status 1 or 2.
 
@@ -37,7 +37,7 @@ jobs:
 - workflow#req-8: tag every release of the compiler with a full version, `vMAJOR.MINOR.PATCH`, and
   move the tag `vMAJOR` to it.
 - workflow#req-9: release a new major version for any change that turns a warning into an error,
-  adds an error, or changes an output format (`requirements.json`, records in GovStack Records). Publications
+  adds an error, or changes an output format (`requirements.json`, records in the GovStack Index). Publications
   then move to it on their own schedule. A new check can be released as a warning without a new major version.
 
 ## Running locally

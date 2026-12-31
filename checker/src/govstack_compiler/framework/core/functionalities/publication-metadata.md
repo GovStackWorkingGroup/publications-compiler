@@ -93,7 +93,7 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    statement: "The publication has an `owner_group` that is recorded in GovStack Records."
+    statement: "The publication has an `owner_group` that is recorded in the GovStack Index."
     documentation:
     test:
       - profiles#req-5

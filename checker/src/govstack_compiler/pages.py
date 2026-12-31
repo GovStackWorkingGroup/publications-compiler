@@ -272,7 +272,7 @@ class _MarkdownPage:
         """Check a link or an image, and return the path of the file it points to."""
         target = target.strip()
         if target.startswith("govstack:"):
-            reason = "links to other publications need GovStack Records"
+            reason = "links to other publications need the GovStack Index"
             self.ctx.report.skip("page_parser#req-12", reason)
             return None
         if not target or target.startswith(("#", "?", "//")) or SCHEME.match(target):

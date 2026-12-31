@@ -10,8 +10,8 @@ The baseline is the requirement index of the last released version, as published
 - requirement_id_checker#req-2: fetch `<url of that version>/requirements.json`. Fail if it cannot be fetched or does not have the shape in `renderer.md`.
 - requirement_id_checker#req-3: fail if the `urn` and `version` in the fetched index are not the ones looked up.
 - requirement_id_checker#req-4: never read the baseline from the repository or its git history.
-- requirement_id_checker#req-5: if GovStack Records has no release record for the `urn`, there is no baseline. Run check 1 only, and report that there is no baseline.
-- requirement_id_checker#req-6: if GovStack Records cannot be reached, or with `--offline`, skip every check against the baseline and report it as skipped. On release, a skipped baseline check is an error.
+- requirement_id_checker#req-5: if the GovStack Index has no release record for the `urn`, there is no baseline. Run check 1 only, and report that there is no baseline.
+- requirement_id_checker#req-6: if the GovStack Index cannot be reached, or with `--offline`, skip every check against the baseline and report it as skipped. On release, a skipped baseline check is an error.
 
 ## Checks against the baseline
 

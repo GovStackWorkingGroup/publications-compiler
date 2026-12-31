@@ -1,9 +1,9 @@
 # Release
 
 What the compiler does when a version is released: it confirms the release, checks the
-publication, renders the book and opens a pull request to GovStack Records. The process is
+publication, renders the book and opens a pull request to the GovStack Index. The process is
 set in the Specification Framework, chapter *Compiling Publications*, sections *Releasing a version* and
-*Outputs*. Records are set in chapter *GovStack Records*.
+*Outputs*. Records are set in chapter *GovStack Index*.
 
 ## Confirming the release
 
@@ -13,10 +13,10 @@ Before any check, on the `release` event.
 - release#req-2: fail if the tag without `v` is not a `version` in `metadata.yml`.
 - release#req-3: fail if that version does not have `latest: true`.
 - release#req-4: if the version has a pre-release suffix, check the publication and stop. Do not
-  render and do not write to GovStack Records. Report that a pre-release is checked, not published.
+  render and do not write to the GovStack Index. Report that a pre-release is checked, not published.
 - release#req-5: fail if that version has an empty `release_date` or `short_description`. Warn if
   `release_date` is not the date of the GitHub release.
-- release#req-6: fail if GovStack Records already has a release record for the same `urn` and
+- release#req-6: fail if the GovStack Index already has a release record for the same `urn` and
   `version`.
 
 ## Order
@@ -30,7 +30,7 @@ Before any check, on the `release` event.
 
 ## The records pull request
 
-- release#req-10: open one pull request to `GovStackWorkingGroup/govstack-records` that adds the
+- release#req-10: open one pull request to `GovStackWorkingGroup/govstack-index` that adds the
   release record and updates the person records (`authors_compiler.md`).
 - release#req-11: write the release record to
   `records/releases/<YYYY-MM-DD>-<name>-<version>.yml`, where `<YYYY-MM-DD>` is the date of the

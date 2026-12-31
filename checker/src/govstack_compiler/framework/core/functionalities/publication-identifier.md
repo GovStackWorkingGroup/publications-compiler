@@ -56,7 +56,7 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    statement: "The publication has an approved proposal record in GovStack Records."
+    statement: "The publication has an approved proposal record in the GovStack Index."
     documentation:
     test:
       - profiles#req-4
@@ -65,7 +65,7 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    statement: "The publication is not obsolete in GovStack Records when a version is released."
+    statement: "The publication is not obsolete in the GovStack Index when a version is released."
     documentation:
     test:
       - profiles#req-6
