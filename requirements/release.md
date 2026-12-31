@@ -2,7 +2,7 @@
 
 What the compiler does when a version is released: it confirms the release, checks the
 publication, renders the book and opens a pull request to GovStack Records. The process is
-set in the GovStack Process, chapter *Compiling Publications*, sections *Releasing a version* and
+set in the Specification Framework, chapter *Compiling Publications*, sections *Releasing a version* and
 *Outputs*. Records are set in chapter *GovStack Records*.
 
 ## Confirming the release

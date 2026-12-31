@@ -112,7 +112,7 @@ class _MarkdownPage:
             self.link(link.target, link.index, link.image)
         for tag in root.walk():
             self.tag_links(tag)
-        if ctx.profile == "ra":
+        if ctx.extension == "ra":
             self.obligations(tokens)
 
     # Front matter and title
@@ -133,8 +133,8 @@ class _MarkdownPage:
             return YMap()
         for key in data:
             line = data.line_of(key)
-            if key == "requirements" and ctx.profile in ("guide", "ra"):
-                check = "profiles#req-9" if ctx.profile == "guide" else "profiles#req-10"
+            if key == "requirements" and ctx.extension in ("guides", "ra"):
+                check = "profiles#req-9" if ctx.extension == "guides" else "profiles#req-10"
                 message = "the page has `requirements`; only a specification states them"
                 ctx.report.add(check, message, self.path, line)
             elif key not in self.accepted_keys():

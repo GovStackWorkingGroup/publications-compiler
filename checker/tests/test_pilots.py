@@ -13,8 +13,8 @@ from govstack_compiler.repository import Repository
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
-def findings(name):
-    ctx = Context(Repository(FIXTURES / name))
+def findings(name, strict=True):
+    ctx = Context(Repository(FIXTURES / name), strict=strict)
     runner.run(ctx)
     return ctx, Counter((d.severity, d.requirement) for d in ctx.report.diagnostics)
 
@@ -28,6 +28,9 @@ def test_document_management():
         ("warning", "metadata_parser#req-18"): 3,
         ("warning", "metadata_parser#req-35"): 1,
     }
+    ctx, found = findings("bb-document-management-1.0-rc", strict=False)
+    assert not ctx.report.failed
+    assert (sum(found.values()), ctx.report.pending) == (27, 22)
     assert ctx.publication["version"] == "1.0-rc"
     assert ctx.publication["path"] == "/bb/dms/"
 

@@ -99,6 +99,15 @@ GUIDE = COMMON | {
     "chapters/last.md": "# Last\n",
 }
 
+# The Specification Framework: a specification that explains its modules in chapters.
+FRAMEWORK = SPEC | {
+    "metadata.yml": METADATA.replace("spec:bb:wallet", "spec").replace(
+        "/bb/wallet/", "/specification-framework/"
+    ),
+    "toc.yml": TOC.replace("  modules:", "  chapters: [rules.md]\n  modules:"),
+    "chapters/rules.md": "# Rules\n",
+}
+
 
 @pytest.fixture
 def compile(tmp_path):

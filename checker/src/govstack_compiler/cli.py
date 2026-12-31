@@ -21,6 +21,9 @@ def _arguments(arguments: list[str] | None) -> argparse.Namespace:
     parser.add_argument(
         "--offline", action="store_true", help="do not use the network; this version never does"
     )
+    parser.add_argument(
+        "--strict", action="store_true", help="treat draft rules as if they were published"
+    )
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     options = parser.parse_args(arguments)
@@ -40,6 +43,7 @@ def main(arguments: list[str] | None = None) -> int:
             Repository(options.path),
             event=options.event,
             tag=options.tag,
+            strict=options.strict,
             repository_name=os.environ.get("GITHUB_REPOSITORY") if on_github else None,
             domain=os.environ.get("PAGES_DOMAIN") or None,
         )

@@ -120,7 +120,7 @@ A functionality is in the core or in one extension (ARCH-ADR-7). Its `conformanc
 - requirements_parser#req-39: warn if `interaction` is `CONSUMED_API`, `PROTOCOL`, `DEVICE` or `FILE` and `contract` is empty. The message says to name the contract, or to ignore the warning if this specification defines it. *Requirements*, *Interaction types*, rule 3.
 - requirements_parser#req-13: fail if `api_operation_id` is not the `operationId` of an operation in an OpenAPI file under `resources/`.
 - ~~requirements_parser#req-14~~: `DEPRECATED`. Moved to *Verification*, see req-60 and req-75.
-- requirements_parser#req-15: fail if `test` is not empty and is not a path to a file that exists under `resources/`.
+- requirements_parser#req-15: fail if `test` is not empty and is not a path to a file that exists under `resources/`. In the Specification Framework, `test` is a list of checks instead: fail if one is not described in this folder.
 - requirements_parser#req-16: warn for every key of a requirement not listed in req-8 or in the template above.
 
 ## Verification

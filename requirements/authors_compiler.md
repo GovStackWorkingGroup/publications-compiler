@@ -2,7 +2,7 @@
 
 Reads `authors.yml`, which lists the people credited in the version being compiled. On release, it
 turns those people into person records for GovStack Records. The format is set in the
-GovStack Process, chapter *Compiling Publications*, section *authors.yml*. Person identifiers are
+the Specification Framework, chapter *Compiling Publications*, section *authors.yml*. Person identifiers are
 set in *GovStack Namespaces*, *Person identifiers*. Person records are set in *GovStack Records*,
 *Persons*.
 

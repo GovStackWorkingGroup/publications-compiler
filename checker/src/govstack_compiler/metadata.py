@@ -5,7 +5,7 @@ from datetime import date
 from urllib.parse import urlsplit
 
 from .context import Context
-from .namespaces import namespace_of, profile_of, publication_path, replacement_of
+from .namespaces import extension_of, namespace_of, publication_path, replacement_of
 from .yamlio import YamlError, YList, YMap, empty
 
 FILE = "metadata.yml"
@@ -27,7 +27,7 @@ def is_https(value: object) -> bool:
 
 
 def read(ctx: Context) -> None:
-    """Load the file and choose the profile. The layout stage, which reports first, needs both."""
+    """Load the file and choose the rules. The layout stage, which reports first, needs both."""
     if FILE not in ctx.repo.files:
         return  # repository_layout#req-1 reports it
     try:
@@ -41,7 +41,7 @@ def read(ctx: Context) -> None:
     urn = data.get("urn")
     if isinstance(urn, str) and URN.fullmatch(urn) and not replacement_of(urn):
         ctx.urn = urn
-        ctx.profile = profile_of(urn)
+        ctx.choose(extension_of(urn))
 
 
 def run(ctx: Context) -> None:
@@ -66,7 +66,7 @@ def _fields(ctx: Context, data: YMap) -> None:
             continue
         line = data.line_of(key)
         if key == "capabilities":
-            if ctx.profile and ctx.profile != "spec":
+            if not ctx.may_be_spec:
                 message = "`capabilities` belongs in a specification only"
                 add("metadata_parser#req-31", message, FILE, line)
         elif key == "extensions" and ctx.may_be_spec:
@@ -112,8 +112,13 @@ def _urn(ctx: Context, data: YMap) -> None:
         if "<" in urn:
             message += "; replace the placeholder of the template"
         add("metadata_parser#req-7", message, FILE, line)
-    elif ctx.profile is None:
-        add("profiles#req-2", f"no compilation profile matches `{urn}`", FILE, line)
+    elif ctx.extension is None:
+        add(
+            "profiles#req-2",
+            f"the Specification Framework has no extension for `{urn}`",
+            FILE,
+            line,
+        )
     elif publication_path(urn) is None:
         # A shared terminology has a namespace, but *GovStack Namespaces* gives it no path yet.
         check = "metadata_parser#req-33"
@@ -238,7 +243,7 @@ def _publication(ctx: Context, data: YMap, versions: list[YMap]) -> None:
     ctx.publication = {
         "name": data.get("name"),
         "urn": data.get("urn"),
-        "profile": ctx.profile,
+        "extension": ctx.extension,
         "version": version,
         "pre_release": "-" in version if version else None,
         "path": path,

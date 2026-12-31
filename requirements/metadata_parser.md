@@ -1,6 +1,6 @@
 # Metadata parser
 
-Reads `metadata.yml`, which identifies the publication and lists its versions. It also decides which version is being compiled. The format is set in the GovStack Process, chapter *Compiling Publications*, section *metadata.yml*. The identifier rules are set in chapter *GovStack Namespaces*.
+Reads `metadata.yml`, which identifies the publication and lists its versions. It also decides which version is being compiled. The format is set in the Specification Framework, chapter *Compiling Publications*, section *metadata.yml*. The identifier rules are set in chapter *GovStack Namespaces*.
 
 ## Publication fields
 

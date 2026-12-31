@@ -9,7 +9,7 @@ from conftest import GUIDE, METADATA, SPEC
 from govstack_compiler import output
 from govstack_compiler.authors import person_id
 from govstack_compiler.cli import main
-from govstack_compiler.namespaces import profile_of, publication_path
+from govstack_compiler.namespaces import extension_of, publication_path
 from govstack_compiler.yamlio import YamlError, load
 
 OVERVIEW = "introduction/overview.md"
@@ -93,7 +93,7 @@ def test_links_point_to_their_line(compile):
 
 
 def test_links_inside_a_tag_are_still_errors(compile):
-    ctx = compile(overview("{% hint %}\n[a](gone.md)\n{% endhint %}\n"))
+    ctx = compile(overview("{% hint %}\n[a](gone.md)\n{% endhint %}\n"), strict=True)
     assert [(d.severity, d.requirement) for d in ctx.report.diagnostics] == [
         ("error", "page_parser#req-7")
     ]
@@ -154,22 +154,22 @@ def test_person_id(name, expected):
 
 
 @pytest.mark.parametrize(
-    ("urn", "profile", "path"),
+    ("urn", "extension", "path"),
     [
         ("govstack:process", "process", "/process/"),
         ("govstack:ra:architecture", "ra", "/ra/architecture/"),
         ("govstack:ra:a:b", None, None),
-        ("govstack:spec", "spec", "/specification-framework/"),
-        ("govstack:spec:cfr", "spec", "/cfr/"),
-        ("govstack:spec:bb:wallet", "spec", "/bb/wallet/"),
-        ("govstack:guide:x", "guide", "/guide/x/"),
-        ("govstack:terminology", "terminology", "/terminologies/"),
-        ("govstack:terminology:common", "terminology", None),
+        ("govstack:spec", "specification-framework", "/specification-framework/"),
+        ("govstack:spec:cfr", "cross-functional-requirements", "/cfr/"),
+        ("govstack:spec:bb:wallet", "building-block", "/bb/wallet/"),
+        ("govstack:guide:x", "guides", "/guide/x/"),
+        ("govstack:terminology", "terminologies", "/terminologies/"),
+        ("govstack:terminology:common", "terminologies", None),
         ("govstack:other", None, None),
     ],
 )
-def test_namespaces(urn, profile, path):
-    assert (profile_of(urn), publication_path(urn)) == (profile, path)
+def test_namespaces(urn, extension, path):
+    assert (extension_of(urn), publication_path(urn)) == (extension, path)
 
 
 @pytest.mark.parametrize("text", ["a: &x [*x]", "? [a]\n: b", "a: *gone", "- [" * 3000, "\x00"])
@@ -211,7 +211,8 @@ def test_exit_status(compile, tmp_path, monkeypatch, capsys):
     compile(GUIDE)
     assert main([str(tmp_path)]) == 0
     compile({"authors.yml": "authors: []\n"})
-    assert main([str(tmp_path)]) == 1
+    assert main([str(tmp_path)]) == 0
+    assert main([str(tmp_path), "--strict"]) == 1
     monkeypatch.setattr("govstack_compiler.runner.run", lambda ctx: 1 / 0)
     assert main([str(tmp_path)]) == 2
     with pytest.raises(SystemExit) as error:
@@ -221,11 +222,13 @@ def test_exit_status(compile, tmp_path, monkeypatch, capsys):
 
 def test_json(compile, tmp_path, capsys):
     compile(SPEC | {"authors.yml": "authors: []\n"})
-    main([str(tmp_path), "--format", "json"])
+    main([str(tmp_path), "--format", "json", "--strict"])
     report = json.loads(capsys.readouterr().out)
     assert (report["passed"], report["errors"]) == (False, 1)
     assert report["diagnostics"][0]["requirement"] == "authors_compiler#req-1"
-    assert "profiles#req-4" in [s["check"] for s in report["skipped"]]
+    assert report["diagnostics"][0]["rule"] == "core/authors"
+    assert report["rules"] == ["core", "building-block", "specification"]
+    assert "core/publication-identifier" in [s["check"] for s in report["skipped"]]
 
 
 def test_text_of_a_publication_cannot_issue_workflow_commands(
@@ -251,4 +254,4 @@ def test_summary_has_no_markup_from_the_publication(compile):
     ctx = compile(SPEC | {"metadata.yml": METADATA + '"<img src=x>|@all [a](b)": 1\n'})
     row = next(x for x in output.summary(ctx).splitlines() if "unknown key" in x)
     assert "<img" not in row and "@all" not in row and "[a]" not in row
-    assert row.count("|") == 5
+    assert row.count("|") == 6

@@ -1,9 +1,9 @@
 """Every check, on a publication that fails it and nothing else."""
 
 import pytest
-from conftest import AUTHORS, GUIDE, METADATA, SPEC, TOC, WORKFLOW
+from conftest import AUTHORS, FRAMEWORK, GUIDE, METADATA, SPEC, TOC, WORKFLOW
 
-from govstack_compiler.severity import SEVERITY, severity_of
+from govstack_compiler.checks import CHECKS
 
 L, M, P, A, T, G, X = (
     "repository_layout#req-",
@@ -283,16 +283,24 @@ case("include listed page", page('{% include "/resources/guide.md" %}\n'), X + "
 
 @pytest.mark.parametrize(("files", "checks", "options"), CASES)
 def test_check(compile, files, checks, options):
-    found = [(d.requirement, d.severity) for d in compile(files, **options).report.diagnostics]
-    expected = [(check.partition("/")[0], severity_of(check)) for check in checks]
+    # Strict, so that the level of each rule shows.
+    ctx = compile(files, strict=True, **options)
+    found = [(d.requirement, d.severity) for d in ctx.report.diagnostics]
+    rules = [ctx.report.ruleset.rule_of(check) for check in checks]
+    expected = [
+        (check.partition("/")[0], "error" if rule.required else "warning")
+        for check, rule in zip(checks, rules, strict=True)
+    ]
     # A check may fail more than once for one mistake; which checks fail is what matters.
     assert set(found) == set(expected)
 
 
 def test_every_check_has_a_case():
-    assert set(SEVERITY) == {check for param in CASES for check in param.values[1]}
+    assert {check for param in CASES for check in param.values[1]} == CHECKS
 
 
-@pytest.mark.parametrize("files", [SPEC, GUIDE, RA], ids=["spec", "guide", "ra"])
+@pytest.mark.parametrize(
+    "files", [SPEC, GUIDE, RA, FRAMEWORK], ids=["bb", "guide", "ra", "framework"]
+)
 def test_a_valid_publication_has_no_diagnostics(compile, files):
-    assert compile(files).report.diagnostics == []
+    assert compile(files, strict=True).report.diagnostics == []

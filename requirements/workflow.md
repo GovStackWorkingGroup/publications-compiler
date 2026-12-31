@@ -2,7 +2,7 @@
 
 The compiler runs as a GitHub Action. Its code is kept in this repository, so that a change to a
 rule applies to every publication at once. Each publication calls it from a short workflow. Set in
-the GovStack Process, chapter *Compiling Publications*, section *When the compiler runs*.
+the Specification Framework, chapter *Compiling Publications*, section *When the compiler runs*.
 
 ```yaml
 # .github/workflows/compile.yml in a publication repository

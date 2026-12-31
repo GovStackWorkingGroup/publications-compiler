@@ -1,6 +1,6 @@
 # Requirement identifier checker
 
-Keeps requirement identifiers stable (spec profile). A requirement keeps its identifier for the life of a specification: it is never removed, renumbered or reused. The rules are set in the Specification Framework, *Requirements*, sections *Unique identifier* and *Requirement status*. Under ARCH-ADR-5, a requirement receives its number when it is accepted, and a number held by a withdrawn requirement is skipped for good. Under ARCH-ADR-6, an option is numbered `n.m` beneath its variation point `n`, and its key is never changed or reused once it is published. Under ARCH-ADR-7, the folder name of an extension is its permanent id. The checks are set in the GovStack Process, chapter *Compiling Publications*, section *Requirement identifier checks*.
+Keeps requirement identifiers stable (spec profile). A requirement keeps its identifier for the life of a specification: it is never removed, renumbered or reused. The rules are set in the Specification Framework, *Requirements*, sections *Unique identifier* and *Requirement status*. Under ARCH-ADR-5, a requirement receives its number when it is accepted, and a number held by a withdrawn requirement is skipped for good. Under ARCH-ADR-6, an option is numbered `n.m` beneath its variation point `n`, and its key is never changed or reused once it is published. Under ARCH-ADR-7, the folder name of an extension is its permanent id. The checks are set in the Specification Framework, chapter *Compiling Publications*, section *Requirement identifier checks*.
 
 ## Baseline
 

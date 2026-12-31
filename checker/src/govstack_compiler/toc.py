@@ -40,9 +40,15 @@ class _Reader:
         self.ctx.report.add(f"toc_parser#req-{requirement}", message, FILE, line)
 
     def read(self) -> None:
-        sections, spec = self.sections, self.ctx.profile
-        # Without a profile, any body section is accepted.
-        bodies = {"spec": BODIES[1:], None: BODIES}.get(spec, BODIES[:1])
+        sections, ctx = self.sections, self.ctx
+        # The framework explains its modules in chapters. Without a type, any body is accepted.
+        both = ctx.extension == "specification-framework"
+        if both:
+            bodies = ("chapters", "modules")
+        elif ctx.is_spec:
+            bodies = ("modules", "requirements")
+        else:
+            bodies = BODIES if ctx.extension is None else ("chapters",)
         order = ["introduction", *bodies, "resources"]
         for key in sections:
             if key not in order:
@@ -50,21 +56,21 @@ class _Reader:
                 self.add(2, f"the section `{key}` is not one of {allowed}", sections.line_of(key))
         known = [key for key in sections if key in order]
         present = [key for key in known if key in bodies]
-        if len(present) > 1:
+        if len(present) > 1 and not both:
             message = f"more than one body section: {', '.join(present)}"
             self.add(2, message, sections.line_of(present[1]))
         if known != sorted(known, key=order.index):
             message = "the sections are not in the order `introduction`, body, `resources`"
             self.add(2, message, sections.line)
-        self.toc.body = present[0] if present else None
 
         if empty(sections.get("introduction")):
             message = "`introduction` is missing or empty"
             self.add(17, message, sections.line_of("introduction"))
-        if not present or empty(sections[present[0]]):
-            wanted = " or ".join(f"`{name}`" for name in bodies)
-            line = sections.line_of(present[0]) if present else sections.line
-            self.add(18, f"the body section, {wanted}, is missing or empty", line)
+        for choice in [(name,) for name in bodies] if both else [bodies]:
+            if all(empty(sections.get(name)) for name in choice):
+                wanted = " or ".join(f"`{name}`" for name in choice)
+                line = sections.line_of(next((name for name in choice if name in sections), ""))
+                self.add(18, f"the body section, {wanted}, is missing or empty", line)
         # The pages of a body section that is not accepted are read too, so that they are not also
         # reported as files that are not listed.
         for key in (name for name in sections if name in {*order, *BODIES}):

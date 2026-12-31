@@ -38,7 +38,7 @@ The checker parses and checks tags, and writes them to the bundle in a canonical
 - tag_parser#req-10: warn for a line of prose that contains `{%` and is not a tag, and suggest `raw` (req-11) if the text is meant literally.
 - tag_parser#req-11: `{% raw %}`, body required: pass the body to the bundle as literal text, without parsing tags in it. The body is still Markdown.
 
-- tag_parser#req-31: until PROC-ADR-5 is accepted, report every failure of a requirement of this file as a warning, also where the requirement says "fail". The checks of other files on the text and links inside tags (req-5) keep their severity.
+- ~~tag_parser#req-31~~: `DEPRECATED`. The rules on tags are `DRAFT` in the Specification Framework until PROC-ADR-5 is accepted, so their failures are warnings (`profiles#req-20`).
 
 ## Hint
 
@@ -109,7 +109,7 @@ Text that several pages share, kept once.
 
 ## Open
 
-- [ ] The tags are proposed in the GovStack Process, chapter *Writing Pages*, with PROC-ADR-5. Cite it once the record is accepted, and deprecate req-31: the failures become errors, in a new major version if `v1` is already released (`workflow#req-9`).
+- [ ] The tags are proposed in the GovStack Process, chapter *Writing Pages*, with PROC-ADR-5. Once the record is accepted, the rules on tags are published in the Specification Framework, and the failures of those that are `REQUIRED` become errors.
 - [ ] Where included files live (req-28). Proposed in *Writing Pages*: next to the pages that include them, unlisted in `toc.yml` (req-29), so the layout does not change.
 - [ ] `{% abstract %}`: decided separately. Until then it falls under req-8.
 - [ ] Should the compiler offer a fix that rewrites GitBook's `<figure><img src=".gitbook/assets/…">` into an image under `assets/`? See `page_parser#req-20`.

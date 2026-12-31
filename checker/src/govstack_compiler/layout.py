@@ -36,14 +36,14 @@ def run(ctx: Context) -> None:
 
 def _body(ctx: Context) -> None:
     folders, add = ctx.repo.folders, ctx.report.add
-    if ctx.profile is None:
-        reason = "the profile could not be read from `urn` in `metadata.yml`"
+    if ctx.extension is None:
+        reason = "the type of publication could not be read from `urn` in `metadata.yml`"
         for check in ("req-4", "req-18", "req-19"):
             ctx.report.skip(f"repository_layout#{check}", reason)
-    elif ctx.profile != "spec":
-        if "chapters" not in folders:
-            add("repository_layout#req-4", "the folder `chapters/` is missing")
-    else:
+        return
+    if "chapters" not in folders:
+        add("repository_layout#req-4", "the folder `chapters/` is missing")
+    if ctx.is_spec:
         modules, legacy = "modules" in folders, "requirements" in folders
         if modules and legacy:
             add("repository_layout#req-18", "`modules/` and `requirements/` both exist; keep one")
@@ -156,7 +156,7 @@ def _check_name(ctx: Context, check: str, name: str, line: int | None = None) ->
 
 
 def _functionality_names(ctx: Context) -> None:
-    if ctx.profile != "spec":
+    if not ctx.is_spec:
         return
     for name in sorted(ctx.repo.files):
         if is_functionality(name):

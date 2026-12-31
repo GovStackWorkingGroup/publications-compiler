@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from .diagnostics import Report
 from .repository import Repository
+from .ruleset import Ruleset
 from .yamlio import YamlError, YList, YMap, load
 
 
@@ -16,7 +17,6 @@ class Page:
 
 @dataclass
 class Toc:
-    body: str | None = None  # chapters, modules or requirements
     pages: list[Page] = field(default_factory=list)
 
     @property
@@ -35,23 +35,36 @@ class Context:
     tag: str | None = None
     repository_name: str | None = None  # GITHUB_REPOSITORY
     domain: str | None = None  # PAGES_DOMAIN
+    strict: bool = False  # treat every rule as published
     report: Report = field(default_factory=Report)
 
     # Written by metadata
     metadata: YMap | None = None
     urn: str | None = None
-    profile: str | None = None
+    extension: str | None = None  # the extension of the framework for this type of publication
     publication: dict = field(default_factory=dict)
     # Written by toc
     toc: Toc | None = None
     # Written by pages: Markdown files that a listed page includes (tag_parser#req-29)
     included: set[str] = field(default_factory=set)
 
+    def __post_init__(self) -> None:
+        self.choose(None)
+
+    def choose(self, extension: str | None) -> None:
+        """Apply the rules of a type of publication. Without one, only the core applies."""
+        self.extension = extension
+        self.report.ruleset = Ruleset(extension, self.strict)
+
+    @property
+    def is_spec(self) -> bool:
+        return "specification" in self.report.ruleset.modules
+
     @property
     def may_be_spec(self) -> bool:
-        """Whether the rules of a specification apply. When `urn` gives no profile they do, so that
-        one wrong `urn` is not reported again as a failure of every file of a specification."""
-        return self.profile in ("spec", None)
+        """Whether to read the files as those of a specification. When `urn` gives no type they are,
+        so that one wrong `urn` is not reported again for every file of a specification."""
+        return self.is_spec or self.extension is None
 
     def load_yaml(self, name: str, check: str) -> object:
         """Read a YAML file, or report why it cannot be read under `check` and raise YamlError."""

@@ -1,6 +1,6 @@
-"""The namespaces of *GovStack Namespaces*, with their profiles and publication paths.
+"""The namespaces of *GovStack Namespaces*, with their extensions and publication paths.
 
-This is the one place that lists them (profiles#req-3, metadata_parser#req-33). A new namespace is
+This is the one place that lists them (profiles#req-18, metadata_parser#req-33). A new namespace is
 one entry.
 """
 
@@ -26,16 +26,19 @@ NAMESPACES = (
     Namespace("govstack:terminology", "/terminologies/"),
 )
 
-# Profiles by `urn` (profiles#req-1). A prefix that ends in ":" matches everything below it, except
-# for `ra` and `guide`, which take one name.
-PROFILES = {
+# The extension of the Specification Framework for each `urn` (profiles#req-18). The first match
+# applies. A prefix that ends in ":" matches everything below it, and one that ends in "<name>" one
+# name. A `urn` below `govstack:spec:` that is no known type follows what specifications share.
+EXTENSIONS = {
     "govstack:process": "process",
     "govstack:ra:<name>": "ra",
-    "govstack:spec": "spec",
-    "govstack:spec:": "spec",
-    "govstack:guide:<name>": "guide",
-    "govstack:terminology": "terminology",
-    "govstack:terminology:": "terminology",
+    "govstack:spec": "specification-framework",
+    "govstack:spec:cfr": "cross-functional-requirements",
+    "govstack:spec:bb:<name>": "building-block",
+    "govstack:spec:": "specification",
+    "govstack:guide:<name>": "guides",
+    "govstack:terminology": "terminologies",
+    "govstack:terminology:": "terminologies",
 }
 
 # Retired namespaces and their replacements (metadata_parser#req-8).
@@ -65,8 +68,8 @@ def publication_path(urn: str) -> str | None:
     return namespace.path.replace("<name>", urn.rsplit(":", 1)[-1]) if namespace else None
 
 
-def profile_of(urn: str) -> str | None:
-    for pattern, profile in PROFILES.items():
+def extension_of(urn: str) -> str | None:
+    for pattern, extension in EXTENSIONS.items():
         if pattern.endswith("<name>"):
             matched = _matches(urn, pattern.removesuffix("<name>"))
         elif pattern.endswith(":"):
@@ -74,7 +77,7 @@ def profile_of(urn: str) -> str | None:
         else:
             matched = urn == pattern
         if matched:
-            return profile
+            return extension
     return None
 
 

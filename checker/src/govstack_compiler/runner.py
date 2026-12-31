@@ -1,11 +1,12 @@
 """Runs every stage in order. A stage that cannot run is reported as skipped (index#req-6)."""
 
 from . import authors, layout, metadata, pages, toc
+from .checks import CHECKS
 from .context import Context
 
 
 def run(ctx: Context) -> None:
-    metadata.read(ctx)  # the layout depends on the profile
+    metadata.read(ctx)  # the rules depend on the type of publication
     layout.run(ctx)
     metadata.run(ctx)
     authors.run(ctx)
@@ -13,19 +14,24 @@ def run(ctx: Context) -> None:
     layout.after_toc(ctx)
     pages.run(ctx)
     toc.unlisted(ctx)
-    _not_in_this_version(ctx)
+    _not_checked(ctx)
 
 
-def _not_in_this_version(ctx: Context) -> None:
-    skip = ctx.report.skip
-    reason = "this version does not read GovStack Records"
-    skip("profiles#req-4", f"{reason}: the proposal of the `urn` is not checked")
-    skip("profiles#req-5", f"{reason}: `owner_group` is not checked")
-    skip("profiles#req-6", f"{reason}: obsoletion is not checked")
-    if ctx.profile == "spec":
-        reason = "not checked in this version"
-        skip("modules_parser", f"declarations of extensions are {reason}")
-        skip("requirements_parser", f"functionalities, requirements and capabilities are {reason}")
-        skip("requirement_id_checker", f"requirement identifiers are {reason}")
+def _not_checked(ctx: Context) -> None:
+    """Report the rules that no check of this version verifies (profiles#req-21)."""
+    unverified: dict[tuple[str, str], list[str]] = {}
+    for rule in ctx.report.ruleset.rules:
+        if rule.observability == "AUDITABLE":
+            reason = "for reviewers to judge"
+        elif not CHECKS.issuperset(rule.checks) or not rule.checks:
+            reason = "no check in this version"
+        else:
+            continue
+        unverified.setdefault((f"{rule.module}/{rule.functionality}", reason), []).append(
+            rule.statement
+        )
+    for (functionality, reason), statements in unverified.items():
+        ctx.report.skip(functionality, f"{reason}: {' '.join(statements)}")
     if ctx.event == "release":
-        skip("release", "this version only checks: nothing was rendered, recorded or published")
+        message = "this version only checks: nothing was rendered, recorded or published"
+        ctx.report.skip("release", message)
